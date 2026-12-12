@@ -880,3 +880,197 @@
     transform: none;
   }
 }
+
+/* Editorial FMCG refresh */
+.page {
+  color: var(--fe-ink);
+  background: var(--fe-ivory);
+}
+
+.hero {
+  min-height: auto;
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  background: var(--fe-sage);
+  border-bottom: 1px solid rgba(32, 55, 44, 0.12);
+}
+
+.heroBadge,
+.sectionEyebrow {
+  border-color: rgba(163, 93, 67, 0.28);
+  color: var(--fe-terracotta);
+  background: rgba(163, 93, 67, 0.06);
+}
+
+.heroTitle,
+.brandName,
+.sectionTitle,
+.contactCardTitle,
+.downloadTitle,
+.cardTitle,
+.cardBackTitle,
+.categoryTitle {
+  color: var(--fe-ink);
+}
+
+.heroTitle {
+  max-width: 20ch;
+  font-size: clamp(2.75rem, 6vw, 5.6rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.heroLead,
+.brandTagline,
+.brandDescription,
+.sectionLead,
+.contactInfo li,
+.downloadDesc,
+.cardVariant,
+.cardBackSub,
+.cardFeatures li,
+.categoryExamples,
+.productCount {
+  color: var(--fe-ink-soft);
+}
+
+.heroStatValue,
+.cardPrice {
+  color: var(--fe-terracotta);
+}
+
+.heroStatLabel {
+  color: var(--fe-ink-muted);
+}
+
+.btnPrimary {
+  color: var(--fe-ivory);
+  background: var(--fe-ink);
+  box-shadow: none;
+}
+
+.btnPrimary:hover {
+  background: var(--fe-primary-strong);
+  filter: none;
+}
+
+.btnSecondary,
+.btnOutline {
+  color: var(--fe-ink);
+  border-color: rgba(32, 55, 44, 0.36);
+  background: transparent;
+}
+
+.btnSecondary:hover,
+.btnOutline:hover {
+  border-color: var(--fe-ink);
+  background: var(--fe-sage);
+}
+
+.brandHero,
+.contactCard,
+.downloadCard,
+.formPanel {
+  border-color: rgba(32, 55, 44, 0.16);
+  background: #fffdf8;
+  box-shadow: 0 14px 32px rgba(32, 55, 44, 0.07);
+}
+
+.categoryCard,
+.cardFront,
+.cardBack {
+  border-color: rgba(32, 55, 44, 0.16);
+  background: #fffdf8;
+}
+
+.categoryCard:hover {
+  border-color: rgba(32, 55, 44, 0.36);
+  background: var(--fe-sage);
+}
+
+.searchInput,
+.fieldGroup input,
+.fieldGroup textarea,
+.fieldGroup select {
+  border-color: rgba(32, 55, 44, 0.24);
+  color: var(--fe-ink);
+  background: #fffdf8;
+}
+
+.searchInput::placeholder,
+.fieldGroup input::placeholder,
+.fieldGroup textarea::placeholder {
+  color: rgba(83, 102, 92, 0.7);
+}
+
+.searchInput:focus,
+.fieldGroup input:focus,
+.fieldGroup textarea:focus,
+.fieldGroup select:focus {
+  border-color: var(--fe-ink);
+  box-shadow: 0 0 0 3px rgba(32, 55, 44, 0.1);
+}
+
+.chip,
+.viewToggleBtn {
+  border-color: rgba(32, 55, 44, 0.24);
+  color: var(--fe-ink-soft);
+  background: #fffdf8;
+}
+
+.chip:hover,
+.viewToggleBtn:hover {
+  border-color: rgba(32, 55, 44, 0.5);
+  color: var(--fe-ink);
+  background: var(--fe-sage);
+}
+
+.chipActive,
+.viewToggleBtnActive {
+  border-color: var(--fe-ink);
+  color: var(--fe-ivory);
+  background: var(--fe-ink);
+  transform: none;
+}
+
+.cardSize,
+.viewToggle {
+  border-color: rgba(32, 55, 44, 0.24);
+  color: var(--fe-ink-soft);
+}
+
+.cardImageFemison {
+  background: #f3e3e9;
+}
+
+.cardImageNeatFresh {
+  background: var(--fe-sage);
+}
+
+.cardFeatures li::before {
+  color: var(--fe-terracotta);
+}
+
+.productTable th {
+  color: var(--fe-ivory);
+  background: var(--fe-ink);
+  border-color: rgba(248, 245, 238, 0.18);
+}
+
+.productTable td,
+.productTable td:first-child {
+  color: var(--fe-ink-soft);
+  border-color: rgba(32, 55, 44, 0.1);
+}
+
+.productTable td:first-child {
+  color: var(--fe-ink);
+}
+
+.productTable tr:hover td {
+  background: var(--fe-sage);
+}
+
+.fieldGroup label,
+.contactInfo li strong {
+  color: var(--fe-ink);
+}

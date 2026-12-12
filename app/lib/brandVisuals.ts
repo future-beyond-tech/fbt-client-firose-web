@@ -24,13 +24,11 @@ export const corporateVisuals = {
 
 export const brandVisuals: Record<BrandDefinition['slug'], BrandVisual> = {
   'ar-perfumes': {
-    cardImage:
-      'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1400&q=80',
-    heroImage:
-      'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1800&q=80',
-    alt: 'Luxury perfume bottles arranged in premium lighting',
-    highlight: 'Luxury fragrance identity with premium gift-ready presentation.',
-    focus: 'Fragrance & Lifestyle',
+    cardImage: '/images/gift-box-sample.png',
+    heroImage: '/images/gift-box-sample.png',
+    alt: 'Existing FIROSE fragrance gift set shown in its original packaging',
+    highlight: 'Affordable premium fragrances presented with an elegant, memorable identity.',
+    focus: 'AURÉVA · Fragrance',
   },
   femison: {
     cardImage:

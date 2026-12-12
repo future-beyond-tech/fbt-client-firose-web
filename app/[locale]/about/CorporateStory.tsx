@@ -19,7 +19,7 @@ const storyMilestones = [
   {
     year: 'Today',
     title: 'Four Operating Divisions',
-    text: 'FIROSE Enterprises operates AR Perfumes, Femison, Neat & Fresh, and Future Beyond Technology (FBT).',
+    text: 'FIROSE Enterprises operates AURÉVA by FIROSE, Femison, Neat & Fresh, and Future Beyond Technology (FBT).',
   },
 ] as const;
 

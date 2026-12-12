@@ -44,7 +44,7 @@ export default function LanguageSwitcher() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-transparent px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#ab9f88] transition hover:border-[#d8bc8760] hover:bg-[#2a22166e] hover:text-[#f4e6c8]"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-transparent px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#53665c] transition hover:border-[#20372c55] hover:bg-[#e4e9de] hover:text-[#20372c]"
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={t('selectLanguage')}
@@ -70,7 +70,7 @@ export default function LanguageSwitcher() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="absolute right-0 top-full z-[70] mt-2 w-[180px] overflow-hidden rounded-xl border border-[#e0c89333] bg-[#0f0d0adf] shadow-[0_24px_44px_rgba(0,0,0,0.52)] backdrop-blur"
+            className="absolute right-0 top-full z-[70] mt-2 w-[180px] overflow-hidden rounded-xl border border-[#20372c2e] bg-[#fffdf8f5] shadow-[0_24px_44px_rgba(32,55,44,0.14)] backdrop-blur"
             role="listbox"
             aria-label={t('availableLanguages')}
             initial={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -90,8 +90,8 @@ export default function LanguageSwitcher() {
                     onClick={() => switchLocale(loc)}
                     className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition ${
                       isActive
-                        ? 'bg-[#3d30206b] text-[#f4e6c8]'
-                        : 'text-[#b8ad95] hover:bg-[#2a22166e] hover:text-[#f4e6c8]'
+                        ? 'bg-[#20372c] text-[#f8f5ee]'
+                        : 'text-[#53665c] hover:bg-[#e4e9de] hover:text-[#20372c]'
                     }`}
                   >
                     <span className="font-medium">{localeNames[loc]}</span>

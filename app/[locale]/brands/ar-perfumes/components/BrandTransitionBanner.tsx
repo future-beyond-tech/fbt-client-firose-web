@@ -1,9 +1,14 @@
 import { Link } from '@/i18n/navigation';
+import { getLocale } from 'next-intl/server';
+import { aurevaBrand } from '@/app/lib/aureva';
 import styles from './arPerfumes.module.css';
 
 const AR_PERFUMES_WEBSITE_URL = 'https://arperfumes.in';
 
-export default function BrandTransitionBanner() {
+export default async function BrandTransitionBanner() {
+  const locale = await getLocale();
+  const isTamil = locale === 'ta';
+
   return (
     <section className={styles.transitionBanner}>
       <div className={styles.transitionContent}>
@@ -22,18 +27,21 @@ export default function BrandTransitionBanner() {
         </div>
 
         <div className={styles.transitionText}>
-          <h3 className={styles.transitionTitle}>AR Perfumes is Moving to Its Own Home</h3>
+          <h3 className={styles.transitionTitle}>
+            {isTamil ? 'AURÉVA by FIROSE — பிரத்யேக நறுமணத் தளம்' : 'AURÉVA by FIROSE · Dedicated fragrance website'}
+          </h3>
           <p className={styles.transitionDescription}>
-            We&apos;re excited to announce that <strong>AR Perfumes</strong> is transitioning to its dedicated website
-            at{' '}
+            {isTamil
+              ? 'பிராண்ட் மாற்றத்தின் போது தற்போதைய தயாரிப்பு மற்றும் தொடர்புத் தகவல்களுக்கு '
+              : 'During the brand transition, current product and contact information remains available at '}
             <a href={AR_PERFUMES_WEBSITE_URL} target="_self" rel="noopener noreferrer" className={styles.transitionLink}>
               arperfumes.in
             </a>
-            . AR Perfumes remains a proud brand of{' '}
+            {isTamil ? '. AURÉVA by FIROSE என்பது ' : '. AURÉVA by FIROSE is the fragrance division of '}
             <Link href="/" className={styles.transitionLink}>
               Firose Enterprises
             </Link>
-            , maintaining the same quality standards and commitment you trust.
+            .
           </p>
         </div>
 
@@ -43,9 +51,9 @@ export default function BrandTransitionBanner() {
             target="_self"
             rel="noopener noreferrer"
             className={styles.transitionButton}
-            aria-label="Visit AR Perfumes website"
+            aria-label={`Visit ${aurevaBrand.displayName} fragrance website`}
           >
-            Visit New Website
+            {isTamil ? 'நறுமணத் தளத்தைப் பாருங்கள்' : 'Visit fragrance website'}
             <svg
               viewBox="0 0 20 20"
               fill="none"
@@ -70,11 +78,12 @@ export default function BrandTransitionBanner() {
           <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" />
         </svg>
         <p className={styles.ownershipText}>
-          <strong>Division Relationship:</strong> AR Perfumes is presented as an operating division of{' '}
+          <strong>{isTamil ? 'பிரிவு தொடர்பு:' : 'Division relationship:'}</strong>{' '}
+          {aurevaBrand.displayName} {isTamil ? 'என்பது ' : 'is presented as an operating division of '}
           <Link href="/" className={styles.ownershipLink}>
             Firose Enterprises
           </Link>
-          . Visit the dedicated AR Perfumes website for current brand-specific information.
+          . {aurevaBrand.tagline}
         </p>
       </div>
     </section>

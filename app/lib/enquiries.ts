@@ -1,3 +1,5 @@
+import { aurevaBrand } from '@/app/lib/aureva';
+
 export const INQUIRY_TYPES = [
   'Distributor',
   'Bulk Order',
@@ -16,6 +18,10 @@ export const INTEREST_OPTIONS = [
 
 export type InquiryType = (typeof INQUIRY_TYPES)[number];
 export type InterestOption = (typeof INTEREST_OPTIONS)[number];
+
+export function getInterestOptionLabel(option: InterestOption): string {
+  return option === 'AR Perfumes' ? aurevaBrand.displayName : option;
+}
 
 export type EnquiryPayload = Readonly<{
   name: string;

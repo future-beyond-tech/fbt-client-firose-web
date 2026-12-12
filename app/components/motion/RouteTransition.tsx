@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { pageTransition } from '@/lib/motion';
 
 type RouteTransitionProps = {
@@ -12,19 +12,22 @@ type RouteTransitionProps = {
 export default function RouteTransition({ children }: Readonly<RouteTransitionProps>) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
+  const [hasHydrated, setHasHydrated] = useState(false);
 
-  if (reduceMotion) {
-    return <>{children}</>;
-  }
+  useEffect(() => {
+    setHasHydrated(true);
+  }, []);
+
+  const shouldAnimate = hasHydrated && !reduceMotion;
 
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={pathname}
         variants={pageTransition}
-        initial="initial"
-        animate="animate"
-        exit="exit"
+        initial={shouldAnimate ? 'initial' : false}
+        animate={shouldAnimate ? 'animate' : undefined}
+        exit={shouldAnimate ? 'exit' : undefined}
       >
         {children}
       </motion.div>

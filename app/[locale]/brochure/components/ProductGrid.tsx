@@ -42,7 +42,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
   }, [products, activeCategory, search]);
 
   return (
-    <section id={brand.id + '-products'}>
+    <section aria-label={`${brand.name} products`}>
       {/* Grid Controls */}
       <div className={styles.gridControls}>
         {/* Search Input */}
@@ -52,7 +52,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
           placeholder="Search products..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          aria-label="Search products"
+          aria-label={`Search ${brand.name} products`}
         />
 
         {/* Filter Chips */}
@@ -84,7 +84,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
             type="button"
             className={view === 'cards' ? styles.viewToggleBtnActive : styles.viewToggleBtn}
             onClick={() => setView('cards')}
-            aria-label="Card view"
+            aria-label={`${brand.name} card view`}
             aria-pressed={view === 'cards'}
           >
             ▦
@@ -93,7 +93,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
             type="button"
             className={view === 'list' ? styles.viewToggleBtnActive : styles.viewToggleBtn}
             onClick={() => setView('list')}
-            aria-label="List view"
+            aria-label={`${brand.name} list view`}
             aria-pressed={view === 'list'}
           >
             ☰

@@ -43,12 +43,12 @@ function isDivisionsActive(pathname: string): boolean {
 
 function navClassName(item: NavItem, active: boolean): string {
   const base =
-    'inline-flex min-h-11 items-center justify-center rounded-md border px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] transition xl:px-3.5';
+    'inline-flex min-h-11 items-center justify-center rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition xl:px-3.5';
   const activeStyle = active
-    ? 'border-[#e0c8937a] bg-[#3d30206b] text-[#f4e6c8]'
-    : 'border-transparent text-[#ab9f88] hover:border-[#d8bc8760] hover:bg-[#2a22166e] hover:text-[#f4e6c8]';
+    ? 'border-[#20372c] bg-[#20372c] text-[#f8f5ee]'
+    : 'border-transparent text-[#53665c] hover:border-[#20372c55] hover:bg-[#e4e9de] hover:text-[#20372c]';
   const ctaStyle = item.cta
-    ? 'border-[#e0c89382] bg-gradient-to-r from-[#4f3c228a] to-[#2f251996] text-[#f4e6c8]'
+    ? 'border-[#20372c] text-[#20372c]'
     : '';
 
   return [base, activeStyle, ctaStyle].filter(Boolean).join(' ');
@@ -56,20 +56,20 @@ function navClassName(item: NavItem, active: boolean): string {
 
 function divisionTriggerClass(active: boolean, open: boolean): string {
   const base =
-    'inline-flex min-h-11 items-center justify-center gap-1 rounded-md border px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] transition xl:px-3.5';
+    'inline-flex min-h-11 items-center justify-center gap-1 rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition xl:px-3.5';
   const activeStyle = active || open
-    ? 'border-[#e0c8937a] bg-[#3d30206b] text-[#f4e6c8]'
-    : 'border-transparent text-[#ab9f88] hover:border-[#d8bc8760] hover:bg-[#2a22166e] hover:text-[#f4e6c8]';
+    ? 'border-[#20372c] bg-[#20372c] text-[#f8f5ee]'
+    : 'border-transparent text-[#53665c] hover:border-[#20372c55] hover:bg-[#e4e9de] hover:text-[#20372c]';
 
   return `${base} ${activeStyle}`;
 }
 
 function divisionLinkClass(active: boolean): string {
   const base =
-    'inline-flex min-h-11 items-center justify-between rounded-md border px-3 py-2 text-xs font-medium uppercase tracking-[0.1em] transition';
+    'inline-flex min-h-11 items-center justify-between rounded-lg border px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] transition';
   const activeStyle = active
-    ? 'border-[#e0c8937a] bg-[#3d30206b] text-[#f4e6c8]'
-    : 'border-transparent text-[#b8ad95] hover:border-[#d8bc8760] hover:bg-[#2a22166e] hover:text-[#f4e6c8]';
+    ? 'border-[#20372c] bg-[#20372c] text-[#f8f5ee]'
+    : 'border-transparent text-[#53665c] hover:border-[#20372c33] hover:bg-[#e4e9de] hover:text-[#20372c]';
 
   return `${base} ${activeStyle}`;
 }
@@ -106,7 +106,7 @@ function NavLabel({ label, active }: Readonly<{ label: string; active: boolean }
       {active ? (
         <motion.span
           layoutId="header-active-underline"
-          className="absolute -bottom-[0.34rem] left-0 h-[2px] w-full rounded-full bg-[#f0d8a8]"
+          className="absolute -bottom-[0.34rem] left-0 h-[2px] w-full rounded-full bg-[#a35d43]"
           transition={{ type: 'spring', stiffness: 380, damping: 30, mass: 0.55 }}
         />
       ) : null}
@@ -122,9 +122,7 @@ export default function CorporateHeader() {
   const tDivisionCard = useTranslations('divisionCard');
   const [menuOpen, setMenuOpen] = useState(false);
   const [divisionsOpen, setDivisionsOpen] = useState(false);
-  const [headerVisible, setHeaderVisible] = useState(true);
   const divisionsMenuRef = useRef<HTMLDivElement>(null);
-  const lastScrollYRef = useRef(0);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -152,6 +150,7 @@ export default function CorporateHeader() {
     function handleEscape(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setDivisionsOpen(false);
+        setMenuOpen(false);
       }
     }
 
@@ -159,56 +158,21 @@ export default function CorporateHeader() {
     return () => document.removeEventListener('keydown', handleEscape);
   }, []);
 
-  useEffect(() => {
-    if (menuOpen || divisionsOpen) {
-      setHeaderVisible(true);
-    }
-  }, [menuOpen, divisionsOpen]);
-
-  useEffect(() => {
-    function handleScroll() {
-      const currentY = window.scrollY;
-      const previousY = lastScrollYRef.current;
-
-      if (currentY <= 30) {
-        setHeaderVisible(true);
-      } else if (currentY > previousY + 10) {
-        setHeaderVisible(false);
-      } else if (currentY < previousY - 10) {
-        setHeaderVisible(true);
-      }
-
-      lastScrollYRef.current = currentY;
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const divisionsActive = isDivisionsActive(pathname);
 
   return (
-    <motion.header
-      className="sticky top-0 z-50 border-b border-[#e0c89330] bg-[#090807de] backdrop-blur-xl"
-      initial={false}
-      animate={
-        reduceMotion
-          ? { y: 0, opacity: 1 }
-          : { y: headerVisible ? 0 : -92, opacity: 1 }
-      }
-      transition={{ duration: 0.34, ease: MOTION_EASE }}
-    >
+    <header className="sticky top-0 z-50 border-b border-[#20372c24] bg-[#f8f5eef2] backdrop-blur-xl">
       <div className="mx-auto flex min-h-[74px] w-[min(1240px,calc(100%_-_1.25rem))] items-center justify-between gap-3 py-2 md:w-[min(1240px,calc(100%_-_2rem))]">
         <Link
           href="/"
-          className="text-[clamp(0.92rem,1.5vw,1.12rem)] font-medium uppercase tracking-[0.2em] text-[#ecd9af]"
+          className="text-[clamp(0.92rem,1.5vw,1.12rem)] font-semibold uppercase tracking-[0.18em] text-[#20372c]"
         >
           Firose Enterprises
         </Link>
 
         <motion.button
           type="button"
-          className="inline-flex min-h-11 items-center justify-center rounded-md border border-[#d8bc8770] bg-[#2a22166e] px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#f4e6c8] xl:hidden"
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#20372c66] bg-transparent px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#20372c] xl:hidden"
           aria-expanded={menuOpen}
           aria-controls="corporate-mobile-nav"
           aria-label={menuOpen ? t('closeMenu') : t('openMenu')}
@@ -259,7 +223,7 @@ export default function CorporateHeader() {
               {divisionsOpen ? (
                 <motion.div
                   id="corporate-divisions-menu"
-                  className="absolute left-0 top-full z-[70] mt-2 w-[min(340px,calc(100vw-2rem))] rounded-xl border border-[#e0c89333] bg-[#0f0d0adf] p-2 shadow-[0_24px_44px_rgba(0,0,0,0.52)] backdrop-blur"
+                  className="absolute left-0 top-full z-[70] mt-2 w-[min(340px,calc(100vw-2rem))] rounded-xl border border-[#20372c2e] bg-[#fffdf8f5] p-2 shadow-[0_24px_44px_rgba(32,55,44,0.14)] backdrop-blur"
                   role="menu"
                   aria-label={t('ourDivisionsMenu')}
                   initial={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -285,7 +249,7 @@ export default function CorporateHeader() {
                             aria-label={tDivisionCard('visitExternal', { name: division.name })}
                           >
                             <span>{division.name}</span>
-                            <ExternalLinkIcon className="h-4 w-4 text-[#b8ad95]" />
+                            <ExternalLinkIcon className="h-4 w-4 text-[#53665c]" />
                           </a>
                         );
                       }
@@ -330,7 +294,7 @@ export default function CorporateHeader() {
         {menuOpen ? (
           <motion.nav
             id="corporate-mobile-nav"
-            className="border-t border-[#e0c89322] bg-[#0c0a08f5] xl:hidden"
+            className="border-t border-[#20372c22] bg-[#fffdf8f8] xl:hidden"
             aria-label={t('mobilePrimaryNavigation')}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
@@ -353,13 +317,13 @@ export default function CorporateHeader() {
                 );
               })}
 
-              <div className="flex items-center justify-between rounded-xl border border-[#e0c8932f] bg-[#12100dcf] px-3 py-2.5">
-                <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#d7bb85]">{t('selectLanguage')}</span>
+              <div className="flex items-center justify-between rounded-xl border border-[#20372c2f] bg-[#e4e9de99] px-3 py-2.5">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#20372c]">{t('selectLanguage')}</span>
                 <LanguageSwitcher />
               </div>
 
-              <div className="rounded-xl border border-[#e0c8932f] bg-[#12100dcf] p-2">
-                <p className="px-2 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-[#d7bb85]">{t('ourDivisions')}</p>
+              <div className="rounded-xl border border-[#20372c2f] bg-[#e4e9de99] p-2">
+                <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#20372c]">{t('ourDivisions')}</p>
                 <div className="grid gap-1">
                   {divisionCatalog.map((division) => {
                     const divisionHref = resolveDivisionHref(division.id, division.href);
@@ -401,6 +365,6 @@ export default function CorporateHeader() {
           </motion.nav>
         ) : null}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

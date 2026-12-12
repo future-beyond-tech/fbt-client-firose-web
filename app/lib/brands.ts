@@ -1,3 +1,4 @@
+import { aurevaBrand } from './aureva';
 import { companyConfig } from './company';
 
 export type BrandContact = {
@@ -40,12 +41,12 @@ export const brandCatalog: BrandDefinition[] = [
   },
   {
     slug: 'ar-perfumes',
-    name: 'AR Perfumes',
+    name: aurevaBrand.displayName,
     category: 'Fragrance',
-    shortDescription: 'Premium fragrance label with signature attars and gifting collections.',
-    portfolioDescription: 'Premium fragrance brand with signature attars, product highlights, and brand-led storytelling.',
+    shortDescription: `${aurevaBrand.positioning} ${aurevaBrand.tagline}`,
+    portfolioDescription: 'An elegant fragrance identity with signature attars, existing product highlights, and direct enquiry support.',
     contact: {
-      personName: 'AR Perfumes Enquiries',
+      personName: 'AURÉVA by FIROSE Enquiries',
       role: 'Fragrance Sales Contact',
       phone: '+91 7904674841',
       phoneDisplay: '+91 7904674841',

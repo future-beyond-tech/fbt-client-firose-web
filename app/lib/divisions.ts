@@ -1,3 +1,4 @@
+import { aurevaBrand } from './aureva';
 import { brandVisuals } from './brandVisuals';
 
 export type DivisionDefinition = {
@@ -35,10 +36,9 @@ const DIVISION_WEBSITE_HREF_BY_ID: Record<DivisionDefinition['id'], string> = {
 export const divisionCatalog: DivisionDefinition[] = [
   {
     id: 'ar-perfumes',
-    name: 'AR Perfumes',
-    category: 'Luxury Fragrance',
-    description:
-      'Luxury fragrance division focused on premium attars, gifting collections, and identity-led brand storytelling.',
+    name: aurevaBrand.displayName,
+    category: 'Affordable Premium Fragrances',
+    description: `${aurevaBrand.positioning} ${aurevaBrand.tagline}`,
     href: AR_PERFUMES_WEBSITE_URL,
     external: true,
     image: brandVisuals['ar-perfumes'].cardImage,

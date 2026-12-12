@@ -17,7 +17,7 @@ const BRANDS_NAV_EXTERNAL_LINKS: Partial<Record<DivisionDefinition['id'], string
 export const metadata: Metadata = {
   title: 'Our Divisions',
   description:
-    'Explore AR Perfumes, Femison, Neat & Fresh, and Future Beyond Technology under the Firose Enterprises group.',
+    'Explore AURÉVA by FIROSE, Femison, Neat & Fresh, and Future Beyond Technology under FIROSE Enterprises.',
 };
 
 function ExternalLinkIcon({ className }: Readonly<{ className?: string }>) {
@@ -44,8 +44,8 @@ export default function BrandsLayout({ children }: Readonly<{ children: ReactNod
         <p className={styles.brandsEyebrow}>Firose Enterprises Group Structure</p>
         <h1 className={styles.brandsTitle}>Our Divisions</h1>
         <p className={styles.brandsLead}>
-          Consumer and technology divisions across fragrance, baby care and nutrition, hygiene FMCG, and enterprise AI
-          systems.
+          Consumer and technology divisions across affordable premium fragrance, consumer care, housekeeping, and
+          enterprise technology.
         </p>
 
         <nav className={styles.brandsNav} aria-label="Divisions navigation">

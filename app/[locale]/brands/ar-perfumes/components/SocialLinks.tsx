@@ -10,7 +10,7 @@ export default function SocialLinks({ instagramUrl }: Readonly<SocialLinksProps>
         target="_blank"
         rel="noopener noreferrer"
         className="instagram-link"
-        aria-label="Follow AR Perfumes on Instagram"
+        aria-label="Follow AURÉVA by FIROSE on Instagram"
       >
         Follow on Instagram
       </a>

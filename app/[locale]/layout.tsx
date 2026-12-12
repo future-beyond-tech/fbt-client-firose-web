@@ -11,7 +11,6 @@ import FloatingBackToTop from '@/app/components/FloatingBackToTop';
 import FloatingWhatsApp from '@/app/components/FloatingWhatsApp';
 import SkipLink from '@/app/components/SkipLink';
 import TrustBar from '@/app/components/TrustBar';
-import WelcomeOverlay from '@/app/components/WelcomeOverlay';
 import { ToastProvider } from '@/app/components/Toast';
 import MotionProvider from '@/app/components/motion/MotionProvider';
 import RouteTransition from '@/app/components/motion/RouteTransition';
@@ -64,9 +63,9 @@ const organizationSchema = {
     name: companyConfig.location,
   },
   description:
-    'FIROSE Enterprises, established in 2018 with business heritage dating back to 1980, operates AR Perfumes, Femison, Neat & Fresh, and Future Beyond Technology.',
+    'FIROSE Enterprises, established in 2018 with business heritage dating back to 1980, operates AURÉVA by FIROSE, Femison, Neat & Fresh, and Future Beyond Technology.',
   keywords:
-    'Neat & Fresh, hygiene, cleanliness, daily essentials, premium care, housekeeping products, FMCG, AR Perfumes, Femison, Future Beyond Technology',
+    'Neat & Fresh, hygiene, cleanliness, daily essentials, housekeeping products, FMCG, AURÉVA by FIROSE, affordable premium fragrances, Femison, Future Beyond Technology',
   brand: divisionCatalog.map((division) => division.name),
   subOrganization: subOrganizationSchema,
   sameAs: configuredSocialLinks.map((link) => link.href),
@@ -101,7 +100,7 @@ export const metadata: Metadata = {
     'FIROSE Enterprises operates four divisions across fragrance, consumer care, housekeeping and hygiene, and enterprise technology.',
   keywords: [
     'Firose Enterprises',
-    'AR Perfumes',
+    'AURÉVA by FIROSE',
     'Neat and Fresh',
     'Femison',
     'Future Beyond Technology',
@@ -239,13 +238,13 @@ export default async function LocaleLayout({ children, params }: Props) {
 
                 <RouteTransition>{children}</RouteTransition>
 
-                <footer className="relative mt-auto border-t border-[#e0c8932b] bg-[linear-gradient(180deg,#0c0a08,#090807)]">
+                <footer className="fe-site-footer relative mt-auto border-t">
                   <div className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-[#c8a86b44] to-transparent" />
                   <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(80%_100%_at_50%_0%,rgba(200,168,107,0.06)_0%,transparent_70%)]" />
 
                   <div className="relative mx-auto w-[min(1240px,calc(100%_-_1.25rem))] md:w-[min(1240px,calc(100%_-_2rem))] py-10 lg:py-12">
                     <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr_1fr]">
-                      <div className="grid gap-3">
+                      <div className="grid content-start gap-3">
                         <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#d7bb85]">{tCommon('brandName')}</p>
                         <p className="max-w-[44ch] text-sm leading-relaxed text-[#a99d87]">
                           {tFooter('description')}
@@ -337,7 +336,6 @@ export default async function LocaleLayout({ children, params }: Props) {
 
                 <FloatingBackToTop />
                 <FloatingWhatsApp />
-                <WelcomeOverlay />
               </div>
             </ToastProvider>
           </MotionProvider>

@@ -508,3 +508,89 @@
     min-height: 220px;
   }
 }
+
+/* Editorial corporate refresh */
+.brandsHeader,
+.portfolioHero {
+  border-color: rgba(32, 55, 44, 0.16);
+  background: #fffdf8;
+  box-shadow: 0 14px 32px rgba(32, 55, 44, 0.07);
+}
+
+.brandsEyebrow,
+.metaTag,
+.brandItemTag,
+.chip,
+.brandVisualFocus,
+.brandSpotlightBadge,
+.brandSpotlightChip {
+  border-color: rgba(163, 93, 67, 0.26);
+  color: var(--fe-terracotta);
+  background: rgba(163, 93, 67, 0.06);
+}
+
+.brandsTitle,
+.brandTitle,
+.portfolioHeroTitle,
+.brandItemTitle,
+.brandItemTitleTech,
+.brandSpotlightTitle,
+.cardTitle {
+  color: var(--fe-ink);
+}
+
+.brandsLead,
+.brandLead,
+.portfolioHeroLead,
+.brandItemText,
+.brandSpotlightText,
+.cardText,
+.brandVisualHighlight,
+.bulletList li {
+  color: var(--fe-ink-soft);
+}
+
+.brandsNav a,
+.brandVisualAction,
+.brandVisualActionTech,
+.backLink,
+.inlineBrandAction {
+  border-color: rgba(32, 55, 44, 0.34);
+  color: var(--fe-ink);
+  background: transparent;
+}
+
+.brandsNav a:hover,
+.brandVisualAction:hover,
+.backLink:hover,
+.inlineBrandAction:hover {
+  border-color: var(--fe-ink);
+  color: var(--fe-ink);
+  background: var(--fe-sage);
+}
+
+.brandVisualCard,
+.brandVisualCardTech,
+.brandItemLink,
+.brandSpotlight,
+.sectionCard {
+  border-color: rgba(32, 55, 44, 0.16);
+  background: #fffdf8;
+  box-shadow: 0 12px 28px rgba(32, 55, 44, 0.07);
+}
+
+.brandVisualCard:hover,
+.brandItemLink:hover,
+.sectionCard:hover {
+  border-color: rgba(32, 55, 44, 0.42);
+  box-shadow: 0 16px 34px rgba(32, 55, 44, 0.1);
+}
+
+.brandVisualMedia::before,
+.brandSpotlightMedia::before {
+  content: none;
+}
+
+.bulletList li::before {
+  background: var(--fe-terracotta);
+}

@@ -8,7 +8,7 @@ export default function BrochureHero() {
         <div className={styles.heroInner}>
           <MotionWrapper delay={0}>
             <div className={styles.heroBadge}>
-              Digital Brochure 2026
+              Digital Product Catalogue
             </div>
           </MotionWrapper>
 
@@ -20,7 +20,7 @@ export default function BrochureHero() {
 
           <MotionWrapper delay={0.16}>
             <p className={styles.heroLead}>
-              Explore 55 consumer products across Femison and Neat &amp; Fresh. AR Perfumes and FBT are separate divisions and are not included in this catalogue.
+              Explore 55 consumer products across Femison and Neat &amp; Fresh. AURÉVA by FIROSE and FBT are separate divisions and are not included in this catalogue.
             </p>
           </MotionWrapper>
 

@@ -4,10 +4,10 @@ A corporate website for **FIROSE Enterprises**, established in 2018 and operatin
 
 ## Overview
 
-FIROSE Enterprises operates AR Perfumes, Femison, Neat & Fresh, and Future Beyond Technology (FBT). The consumer-products catalogue covers the 55+ products presented under Femison and Neat & Fresh; it does not represent the AR Perfumes or FBT portfolios.
+FIROSE Enterprises operates AURÉVA by FIROSE, Femison, Neat & Fresh, and Future Beyond Technology (FBT). The consumer-products catalogue covers the 55+ products presented under Femison and Neat & Fresh; it does not represent the AURÉVA by FIROSE or FBT portfolios.
 
 ### Operating Divisions
-- **AR Perfumes:** Premium luxury perfume brand with a Middle Eastern–inspired aesthetic.
+- **AURÉVA by FIROSE:** Affordable premium fragrances with the brand line “Be remembered.” The legacy `/brands/ar-perfumes` route remains available for link continuity.
 - **Femison:** Consumer, baby, and personal-care product portfolio.
 - **Neat & Fresh:** Housekeeping and hygiene product portfolio.
 - **Future Beyond Technology / FBT:** Enterprise technology services.
@@ -72,7 +72,7 @@ FIROSE Enterprises operates AR Perfumes, Femison, Neat & Fresh, and Future Beyon
 firose-web/
 ├── app/                # Next.js App Router (Pages, Layouts, Components)
 │   ├── about/          # About page and corporate story
-│   ├── brands/         # Brand-specific pages (AR Perfumes, Femison, etc.)
+│   ├── brands/         # Brand-specific pages (AURÉVA by FIROSE, Femison, etc.)
 │   ├── lib/            # Shared utilities and data fetching
 │   └── globals.css     # Global styles and Tailwind directives
 ├── docs/               # Architecture, cleanup, and migration documentation
@@ -99,7 +99,7 @@ Public variables:
 - `NEXT_PUBLIC_SITE_URL`: canonical production origin; defaults to `https://firoseenterprises.in`.
 - `NEXT_PUBLIC_CORPORATE_EMAIL`: confirmed public mailbox. It is hidden when empty.
 - `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_LINKEDIN_URL`, `NEXT_PUBLIC_YOUTUBE_URL`, `NEXT_PUBLIC_AMAZON_STOREFRONT_URL`: optional confirmed profiles; empty links are not rendered.
-- `NEXT_PUBLIC_AR_BRAND_WEBSITE`: optional AR Perfumes website override.
+- `NEXT_PUBLIC_AR_BRAND_WEBSITE`: optional legacy fragrance-website override for AURÉVA by FIROSE.
 
 ---
 

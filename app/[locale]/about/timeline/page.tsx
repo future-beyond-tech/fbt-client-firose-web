@@ -35,7 +35,7 @@ const MILESTONES: Milestone[] = [
   {
     year: 'Today',
     title: 'Four Operating Divisions',
-    description: 'FIROSE Enterprises operates AR Perfumes, Femison, Neat & Fresh, and Future Beyond Technology (FBT).',
+    description: 'FIROSE Enterprises operates AURÉVA by FIROSE, Femison, Neat & Fresh, and Future Beyond Technology (FBT).',
   },
 ];
 

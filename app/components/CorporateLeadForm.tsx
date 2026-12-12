@@ -4,7 +4,13 @@ import { FormEvent, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { buildCorporateWhatsAppUrl } from '@/app/lib/company';
-import { INQUIRY_TYPES, INTEREST_OPTIONS, type InquiryType, type InterestOption } from '@/app/lib/enquiries';
+import {
+  getInterestOptionLabel,
+  INQUIRY_TYPES,
+  INTEREST_OPTIONS,
+  type InquiryType,
+  type InterestOption,
+} from '@/app/lib/enquiries';
 import { MOTION_EASE, buttonPress, hoverLift } from '@/lib/motion';
 import styles from '@/app/corporate.module.css';
 
@@ -267,7 +273,9 @@ export default function CorporateLeadForm({
           aria-invalid={Boolean(errors.interestedDivision)}
           aria-describedby={errors.interestedDivision ? `${formId}-division-error` : undefined}
         >
-          {INTEREST_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
+          {INTEREST_OPTIONS.map((option) => (
+            <option key={option} value={option}>{getInterestOptionLabel(option)}</option>
+          ))}
         </select>
         {errors.interestedDivision ? <p id={`${formId}-division-error`} className={styles.fieldError} role="alert">{errors.interestedDivision}</p> : null}
       </div>

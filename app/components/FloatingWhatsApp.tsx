@@ -29,13 +29,9 @@ export default function FloatingWhatsApp() {
       });
     }
 
-    // Show after a small delay even without scroll
-    const initialTimer = window.setTimeout(() => setVisible(true), 2500);
-
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
-      window.clearTimeout(initialTimer);
     };
   }, []);
 
@@ -66,25 +62,12 @@ export default function FloatingWhatsApp() {
             )}
           </AnimatePresence>
 
-          {/* Pulse ring */}
-          {!reduceMotion && (
-            <span
-              className="absolute inset-0 rounded-full"
-              style={{
-                background: 'rgba(37, 211, 102, 0.25)',
-                animation: 'fe-whatsapp-pulse 2s ease-out infinite',
-              }}
-              aria-hidden="true"
-            />
-          )}
-
           {/* Button */}
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative flex h-14 w-14 items-center justify-center rounded-full shadow-[0_6px_24px_rgba(37,211,102,0.35)]"
-            style={{ background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)' }}
+            className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#147a4a] shadow-[0_8px_24px_rgba(32,55,44,0.2)] transition hover:bg-[#10643d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#20372c]"
             aria-label={t('ariaLabel')}
           >
             <svg viewBox="0 0 24 24" fill="white" className="h-7 w-7" aria-hidden="true">

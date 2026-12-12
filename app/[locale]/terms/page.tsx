@@ -45,7 +45,7 @@ export default function TermsPage() {
           <div className="grid gap-3">
             <h2 className="text-2xl font-normal text-[#f2e7cf]">Intellectual Property</h2>
             <p className="text-sm leading-relaxed text-[#b7ac97]">
-              All content on this website — including text, graphics, logos, images, brand names, and design elements — is the property of Firose Enterprises or its respective divisions (AR Perfumes, Femison, Neat & Fresh, Future Beyond Technology) and is protected by applicable intellectual property laws. Reproduction, distribution, or use of any materials without prior written consent is strictly prohibited.
+              All content on this website — including text, graphics, logos, images, brand names, and design elements — is the property of Firose Enterprises or its respective divisions (AURÉVA by FIROSE, Femison, Neat & Fresh, Future Beyond Technology) and is protected by applicable intellectual property laws. Reproduction, distribution, or use of any materials without prior written consent is strictly prohibited.
             </p>
           </div>
 

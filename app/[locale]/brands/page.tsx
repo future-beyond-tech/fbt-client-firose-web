@@ -82,6 +82,9 @@ export default async function BrandsOverview() {
             const divisionName = tDivisions(keys.name);
             const divisionCategory = tDivisions(keys.category);
             const divisionDescription = tDivisions(keys.description);
+            const publicDivisionName = division.id === 'ar-perfumes' ? division.name : divisionName;
+            const publicDivisionCategory = division.id === 'ar-perfumes' ? division.category : divisionCategory;
+            const publicDivisionDescription = division.id === 'ar-perfumes' ? division.description : divisionDescription;
             const ctaLabel = division.ctaLabel ?? tCommon('visitWebsite');
             const cardClass = isTech ? `${styles.brandVisualCard} ${styles.brandVisualCardTech}` : styles.brandVisualCard;
             const categoryClass = isTech
@@ -104,7 +107,7 @@ export default async function BrandsOverview() {
                   <Link
                     href={divisionPageHref}
                     className={styles.brandVisualMediaLink}
-                    aria-label={tDivisionCard('openDivision', { name: divisionName })}
+                    aria-label={tDivisionCard('openDivision', { name: publicDivisionName })}
                   >
                     <div className={styles.brandVisualMedia}>
                       <Image
@@ -115,21 +118,21 @@ export default async function BrandsOverview() {
                         sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw"
                       />
                       <div className={styles.brandVisualOverlay} />
-                      <p className={categoryClass}>{divisionCategory}</p>
+                      <p className={categoryClass}>{publicDivisionCategory}</p>
                     </div>
                   </Link>
 
                   <div className={styles.brandVisualBody}>
-                    <h3 className={titleClass}>{divisionName}</h3>
+                    <h3 className={titleClass}>{publicDivisionName}</h3>
                     <p className={focusClass}>{isTech ? tBrands('technologyDivision') : tBrands('consumerDivision')}</p>
-                    <p className={descriptionClass}>{divisionDescription}</p>
+                    <p className={descriptionClass}>{publicDivisionDescription}</p>
 
                     <a
                       href={divisionWebsiteHref}
                       target="_self"
                       rel="noopener noreferrer"
                       className={actionClass}
-                      aria-label={tDivisionCard('visitExternal', { name: divisionName })}
+                      aria-label={tDivisionCard('visitExternal', { name: publicDivisionName })}
                     >
                       {ctaLabel}
                       <ExternalLinkIcon className="h-4 w-4" />
