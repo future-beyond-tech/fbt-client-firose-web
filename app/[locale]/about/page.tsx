@@ -67,30 +67,29 @@ export default async function AboutPage() {
       <BreadcrumbSchema items={[{ name: tNav('home'), href: '/' }, { name: tAbout('title'), href: '/about' }]} />
       <MotionWrapper delay={0.04}>
         <section className="fe-panel-strong relative isolate overflow-hidden p-0">
-          <div className="absolute inset-0">
+          <div aria-hidden="true" className="absolute inset-0 bg-[#f8f5ee]">
             <Image
               src={corporateVisuals.aboutHeroImage}
-              alt="Firose corporate growth vision"
+              alt=""
               fill
               priority
               sizes="100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#060504f2] via-[#090806d4] to-[#090806b0]" />
-            <div className="absolute inset-0 bg-[radial-gradient(66%_52%_at_62%_18%,rgba(201,169,108,0.26)_0%,rgba(201,169,108,0)_70%)]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#f8f5ee] via-[#f8f5eef7] to-[#eff2e9ef]" />
           </div>
 
           <div className="relative grid gap-8 p-5 sm:p-7 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:p-10">
             <header className="grid content-start gap-4">
-              <p className="inline-flex w-fit items-center rounded-full border border-[#e0c8935a] bg-[#3c301f4d] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-[#d7bb85]">
+              <p className="inline-flex w-fit items-center rounded-full border border-[#20372c35] bg-[#f8f5ee] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-[#80503e]">
                 {tAbout('companyOverview')}
               </p>
 
-              <h1 className="max-w-[20ch] text-balance text-4xl font-normal leading-[1.05] text-[#f8f1e3] sm:text-5xl lg:text-6xl">
+              <h1 className="max-w-[20ch] text-balance text-4xl font-normal leading-[1.05] text-[#20372c] sm:text-5xl lg:text-6xl">
                 {tAbout('aboutTitle')}
               </h1>
 
-              <p className="max-w-[64ch] text-sm leading-relaxed text-[#b9ad96] sm:text-base">{tAbout('aboutDesc')}</p>
+              <p className="max-w-[64ch] text-sm leading-relaxed text-[#43584b] sm:text-base">{tAbout('aboutDesc')}</p>
 
               <div className="flex flex-wrap gap-2 pt-1">
                 <Link href="/about/story" className="fe-btn-primary">
@@ -109,11 +108,11 @@ export default async function AboutPage() {
               {aboutSignals.map((signal, index) => (
                 <article
                   key={signal.label}
-                  className="rounded-2xl border border-[#e0c89333] bg-[#110f0cce] px-4 py-3 backdrop-blur-sm transition duration-500 hover:-translate-y-0.5 hover:border-[#e0c89377]"
+                  className="rounded-2xl border border-[#20372c28] bg-[#f8f5ee] px-4 py-3 backdrop-blur-sm transition duration-500 hover:-translate-y-0.5 hover:border-[#20372c70]"
                   style={{ animationDelay: `${index * 80}ms` }}
                 >
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#c9ad76]">{signal.label}</p>
-                  <p className="mt-1 text-base font-medium text-[#f3e8d1]">{signal.value}</p>
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">{signal.label}</p>
+                  <p className="mt-1 text-base font-medium text-[#20372c]">{signal.value}</p>
                 </article>
               ))}
             </div>
@@ -124,19 +123,19 @@ export default async function AboutPage() {
       <MotionWrapper delay={0.1}>
         <section className="fe-panel p-5 sm:p-7">
           <header className="grid gap-2">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#b59f75]">{tAbout('whatDefinesUs')}</p>
-            <h2 className="text-3xl font-normal text-[#f8f1e3] sm:text-4xl">{tAbout('cleanerExperience')}</h2>
-            <p className="max-w-[72ch] text-[#b7ac97]">{tAbout('cleanerDesc')}</p>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#80503e]">{tAbout('whatDefinesUs')}</p>
+            <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">{tAbout('cleanerExperience')}</h2>
+            <p className="max-w-[72ch] text-[#43584b]">{tAbout('cleanerDesc')}</p>
           </header>
 
           <div className="mt-4 grid gap-3 lg:grid-cols-3">
             {differentiators.map((item) => (
               <article
                 key={item.title}
-                className="group rounded-2xl border border-[#e0c89331] bg-[#15120eb5] p-4 transition duration-500 hover:-translate-y-0.5 hover:border-[#e0c8937a] hover:bg-[#1d1813d6]"
+                className="group rounded-2xl border border-[#20372c28] bg-[#f8f5ee] p-4 transition duration-500 hover:-translate-y-0.5 hover:border-[#20372c70] hover:bg-[#e4e9de]"
               >
-                <h3 className="text-2xl font-normal text-[#f2e7cf]">{item.title}</h3>
-                <p className="mt-2 text-sm text-[#b7ac97]">{item.text}</p>
+                <h3 className="text-2xl font-normal text-[#20372c]">{item.title}</h3>
+                <p className="mt-2 text-sm text-[#43584b]">{item.text}</p>
               </article>
             ))}
           </div>
@@ -158,15 +157,15 @@ export default async function AboutPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#090807e8] via-[#0908079e] to-transparent" />
               </div>
 
-              <p className="absolute bottom-3 left-3 rounded-full border border-[#e0c89355] bg-[#3a2d1e7f] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[#ecd2a0]">
+              <p className="absolute bottom-3 left-3 rounded-full border border-[#20372c35] bg-[#f8f5ee] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[#20372c]">
                 {tAbout('longHorizon')}
               </p>
             </div>
 
-            <article className="rounded-3xl border border-[#e0c89331] bg-[#14110eb5] p-5 sm:p-6">
-              <h2 className="text-3xl font-normal text-[#f8f1e3] sm:text-4xl">{tAbout('leadershipMessage')}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#b7ac97] sm:text-base">{tAbout('leadershipQuote')}</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#b7ac97] sm:text-base">{tAbout('leadershipObjective')}</p>
+            <article className="rounded-3xl border border-[#20372c28] bg-[#f8f5ee] p-5 sm:p-6">
+              <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">{tAbout('leadershipMessage')}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#43584b] sm:text-base">{tAbout('leadershipQuote')}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#43584b] sm:text-base">{tAbout('leadershipObjective')}</p>
 
               <div className="mt-5 flex flex-wrap gap-2">
                 <Link href="/contact" className="fe-btn-primary">
@@ -181,19 +180,22 @@ export default async function AboutPage() {
         </section>
       </MotionWrapper>
 
-      <MotionWrapper delay={0.22}>
+      <MotionWrapper
+        delay={0.22}
+        className="[&_article]:border-[#20372c28]! [&_article]:bg-[#f8f5ee]! [&_article:hover]:bg-[#e4e9de]! [&_article_p[aria-hidden=true]]:bg-[#e4e9de]!"
+      >
         <MeaningBehindFirose />
       </MotionWrapper>
 
       <MotionWrapper delay={0.25}>
         <section className="fe-panel p-5 sm:p-7">
           <header className="grid gap-2">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#b59f75]">{tAbout('leadership')}</p>
-            <h2 className="text-3xl font-normal text-[#f8f1e3] sm:text-4xl">{tAbout('peopleBehind')}</h2>
-            <p className="max-w-[72ch] text-[#b7ac97]">{tAbout('leadershipDesc')}</p>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#80503e]">{tAbout('leadership')}</p>
+            <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">{tAbout('peopleBehind')}</h2>
+            <p className="max-w-[72ch] text-[#43584b]">{tAbout('leadershipDesc')}</p>
           </header>
 
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <div className="mt-4 grid gap-4 lg:grid-cols-2 [&_article]:border-[#20372c28]! [&_article]:bg-[#f8f5ee]! [&_article_div[aria-hidden=true]]:bg-[#e4e9de]!">
             <LeadershipCard
               name="Feroze Basha"
               title={tLeadership('ferozeTitle1')}
@@ -217,32 +219,32 @@ export default async function AboutPage() {
       <MotionWrapper delay={0.27}>
         <section className="fe-panel p-5 sm:p-7">
           <header className="grid gap-2">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#b59f75]">{tAbout('heritage')}</p>
-            <h2 className="text-3xl font-normal text-[#f8f1e3] sm:text-4xl">{tAbout('since1980')}</h2>
-            <p className="max-w-[72ch] text-[#b7ac97]">{tAbout('heritageDesc')}</p>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#80503e]">{tAbout('heritage')}</p>
+            <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">{tAbout('since1980')}</h2>
+            <p className="max-w-[72ch] text-[#43584b]">{tAbout('heritageDesc')}</p>
           </header>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <article className="rounded-2xl border border-[#e0c89331] bg-[#15120eb5] p-4 transition duration-500 hover:-translate-y-0.5 hover:border-[#e0c8937a]">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-[#c9ad76]">1980</p>
-              <h3 className="mt-1 text-xl font-normal text-[#f2e7cf]" style={{ fontFamily: 'var(--font-display)' }}>
+            <article className="rounded-2xl border border-[#20372c28] bg-[#f8f5ee] p-4 transition duration-500 hover:-translate-y-0.5 hover:border-[#20372c70]">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-[#80503e]">1980</p>
+              <h3 className="mt-1 text-xl font-normal text-[#20372c]" style={{ fontFamily: 'var(--font-display)' }}>
                 {tAbout('foundationTitle')}
               </h3>
-              <p className="mt-1.5 text-sm text-[#b7ac97]">{tAbout('foundationDesc')}</p>
+              <p className="mt-1.5 text-sm text-[#43584b]">{tAbout('foundationDesc')}</p>
             </article>
-            <article className="rounded-2xl border border-[#e0c89331] bg-[#15120eb5] p-4 transition duration-500 hover:-translate-y-0.5 hover:border-[#e0c8937a]">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-[#c9ad76]">2018</p>
-              <h3 className="mt-1 text-xl font-normal text-[#f2e7cf]" style={{ fontFamily: 'var(--font-display)' }}>
+            <article className="rounded-2xl border border-[#20372c28] bg-[#f8f5ee] p-4 transition duration-500 hover:-translate-y-0.5 hover:border-[#20372c70]">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-[#80503e]">2018</p>
+              <h3 className="mt-1 text-xl font-normal text-[#20372c]" style={{ fontFamily: 'var(--font-display)' }}>
                 {tAbout('fbtLaunchTitle')}
               </h3>
-              <p className="mt-1.5 text-sm text-[#b7ac97]">{tAbout('fbtLaunchesDesc')}</p>
+              <p className="mt-1.5 text-sm text-[#43584b]">{tAbout('fbtLaunchesDesc')}</p>
             </article>
-            <article className="rounded-2xl border border-[#e0c89331] bg-[#15120eb5] p-4 transition duration-500 hover:-translate-y-0.5 hover:border-[#e0c8937a]">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-[#c9ad76]">Today</p>
-              <h3 className="mt-1 text-xl font-normal text-[#f2e7cf]" style={{ fontFamily: 'var(--font-display)' }}>
+            <article className="rounded-2xl border border-[#20372c28] bg-[#f8f5ee] p-4 transition duration-500 hover:-translate-y-0.5 hover:border-[#20372c70]">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-[#80503e]">Today</p>
+              <h3 className="mt-1 text-xl font-normal text-[#20372c]" style={{ fontFamily: 'var(--font-display)' }}>
                 {tAbout('integrationTitle')}
               </h3>
-              <p className="mt-1.5 text-sm text-[#b7ac97]">{tAbout('integrationDesc')}</p>
+              <p className="mt-1.5 text-sm text-[#43584b]">{tAbout('integrationDesc')}</p>
             </article>
           </div>
 
@@ -257,9 +259,9 @@ export default async function AboutPage() {
       <MotionWrapper delay={0.32}>
         <section className="fe-panel p-5 sm:p-7">
           <header className="grid gap-2">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#b59f75]">{tAbout('groupDivisions')}</p>
-            <h2 className="text-3xl font-normal text-[#f8f1e3] sm:text-4xl">{tAbout('continueJourney')}</h2>
-            <p className="max-w-[72ch] text-[#b7ac97]">{tAbout('continueDesc')}</p>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#80503e]">{tAbout('groupDivisions')}</p>
+            <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">{tAbout('continueJourney')}</h2>
+            <p className="max-w-[72ch] text-[#43584b]">{tAbout('continueDesc')}</p>
           </header>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -274,7 +276,7 @@ export default async function AboutPage() {
               return (
                 <article
                   key={division.id}
-                  className="group overflow-hidden rounded-2xl border border-[#e0c89331] bg-[#15120eb5] transition duration-500 hover:-translate-y-0.5 hover:border-[#e0c89372]"
+                  className="group overflow-hidden rounded-2xl border border-[#20372c28] bg-[#f8f5ee] transition duration-500 hover:-translate-y-0.5 hover:border-[#20372c70]"
                 >
                   <Link href={divisionPageHref} aria-label={tDivisionCard('openDivision', { name: divisionName })}>
                     <div className="relative h-36 overflow-hidden">
@@ -286,15 +288,15 @@ export default async function AboutPage() {
                         sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 25vw"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#090807e2] to-transparent" />
-                      <p className="absolute bottom-2 left-2 rounded-full border border-[#e0c89355] bg-[#3a2d1e7f] px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#ecd2a0]">
+                      <p className="absolute bottom-2 left-2 rounded-full border border-[#20372c35] bg-[#f8f5ee] px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#20372c]">
                         {divisionCategory}
                       </p>
                     </div>
                   </Link>
 
                   <div className="grid gap-2 p-4">
-                    <h3 className="text-2xl font-normal text-[#f2e7cf]">{divisionName}</h3>
-                    <p className="text-sm text-[#b7ac97]">{divisionDescription}</p>
+                    <h3 className="text-2xl font-normal text-[#20372c]">{divisionName}</h3>
+                    <p className="text-sm text-[#43584b]">{divisionDescription}</p>
 
                     <a
                       href={divisionWebsiteHref}
