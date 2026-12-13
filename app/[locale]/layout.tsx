@@ -7,6 +7,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import CorporateHeader from '@/app/components/CorporateHeader';
+import FiroseMark from '@/app/components/FiroseMark';
 import FloatingBackToTop from '@/app/components/FloatingBackToTop';
 import FloatingWhatsApp from '@/app/components/FloatingWhatsApp';
 import SkipLink from '@/app/components/SkipLink';
@@ -57,6 +58,7 @@ const organizationSchema = {
   '@id': ORGANIZATION_ID,
   name: companyConfig.name,
   url: ORGANIZATION_URL,
+  logo: absoluteCompanyUrl('/images/firose-enterprises-mark.jpg'),
   foundingDate: String(companyConfig.establishedYear),
   location: {
     '@type': 'Place',
@@ -245,7 +247,10 @@ export default async function LocaleLayout({ children, params }: Props) {
                   <div className="relative mx-auto w-[min(1240px,calc(100%_-_1.25rem))] md:w-[min(1240px,calc(100%_-_2rem))] py-10 lg:py-12">
                     <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr_1fr]">
                       <div className="grid content-start gap-3">
-                        <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#d7bb85]">{tCommon('brandName')}</p>
+                        <div className="flex items-center gap-3">
+                          <FiroseMark />
+                          <p className="text-sm font-medium uppercase tracking-[0.2em] text-[#d7bb85]">{tCommon('brandName')}</p>
+                        </div>
                         <p className="max-w-[44ch] text-sm leading-relaxed text-[#a99d87]">
                           {tFooter('description')}
                         </p>

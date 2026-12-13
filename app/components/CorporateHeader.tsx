@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { divisionCatalog } from '@/app/lib/divisions';
 import { MOTION_EASE, buttonPress } from '@/lib/motion';
+import FiroseMark from '@/app/components/FiroseMark';
 import LanguageSwitcher from '@/app/components/LanguageSwitcher';
 
 type NavItem = {
@@ -165,9 +166,14 @@ export default function CorporateHeader() {
       <div className="mx-auto flex min-h-[74px] w-[min(1240px,calc(100%_-_1.25rem))] items-center justify-between gap-3 py-2 md:w-[min(1240px,calc(100%_-_2rem))]">
         <Link
           href="/"
-          className="text-[clamp(0.92rem,1.5vw,1.12rem)] font-semibold uppercase tracking-[0.18em] text-[#20372c]"
+          aria-label="Firose Enterprises"
+          className="inline-flex shrink-0 items-center gap-2.5 rounded-xl text-[#20372c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         >
-          Firose Enterprises
+          <FiroseMark inHeader />
+          <span className="grid gap-1 font-semibold uppercase leading-none">
+            <span className="text-base tracking-[0.16em]">Firose</span>
+            <span className="text-[10px] tracking-[0.15em]">Enterprises</span>
+          </span>
         </Link>
 
         <motion.button
