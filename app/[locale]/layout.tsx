@@ -208,7 +208,6 @@ export default async function LocaleLayout({ children, params }: Props) {
     brandNav: messages.brandNav,
     heroSection: messages.heroSection,
     proofPoints: messages.proofPoints,
-    leadershipPage: messages.leadershipPage,
     businessWithUs: messages.businessWithUs,
   };
   const tCommon = await getTranslations('common');

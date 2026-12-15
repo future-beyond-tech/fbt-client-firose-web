@@ -88,7 +88,7 @@ test('enquiry form shows validation and confirmation, without sending a real enq
 });
 
 
-for (const path of ['/', '/about/timeline', '/ta/about/story', '/brands', '/brands/ar-perfumes', '/manufacturing-quality', '/contact', '/brochure']) {
+for (const path of ['/', '/about/timeline', '/ta/about/story', '/brands', '/brands/ar-perfumes', '/manufacturing-quality', '/contact', '/brochure', '/leadership', '/ta/about/leadership']) {
   test(`accessibility scan: ${path}`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();
@@ -160,4 +160,40 @@ test('unphotographed products show an honest fallback instead of stock imagery',
   await page.goto('/brochure#neat-fresh-products');
   const match = page.locator('#neat-fresh-products').getByRole('article', { name: 'Lyrizol Floor Cleaner', exact: true });
   await expect(match.getByRole('button', { name: 'View Lyrizol Floor Cleaner details' })).toContainText('Pack photo unavailable');
+});
+
+test('leadership makes the founder and each executive role easy to find', async ({ page }) => {
+  await page.goto('/leadership');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { name: 'Leadership & Vision' })).toBeVisible();
+  await expect(main.getByRole('heading', { name: 'Sithic Basha', exact: true })).toBeVisible();
+  await main.getByRole('link', { name: 'Meet the team' }).click();
+  await expect(page).toHaveURL(/#leadership-team$/);
+  await expect(main.getByRole('heading', { name: 'Executive team' })).toBeInViewport();
+  for (const [name, role] of [
+    ['Feroze Basha', /Chief Executive Officer/],
+    ['Abdul Razak', /Marketing Executive Head/],
+    ['Gorantla Srikanth', /Chief Technology Officer/],
+  ] as const) {
+    const card = main.getByRole('article', { name, exact: true });
+    await expect(card.locator('header').getByText(role)).toBeVisible();
+    const profile = card.locator('summary');
+    await profile.focus();
+    await page.keyboard.press('Enter');
+    await expect(card.locator('details')).toHaveJSProperty('open', true);
+    await page.keyboard.press('Enter');
+    await expect(card.locator('details')).toHaveJSProperty('open', false);
+  }
+  await expect(main.getByRole('link', { name: 'Meet Our Divisions' })).toHaveAttribute('href', '/brands');
+});
+
+test('Tamil leadership works at the legacy About URL', async ({ page }) => {
+  await page.goto('/ta/about/leadership');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 1 })).toContainText('தலைமைத்துவம்');
+  await expect(main.getByRole('heading', { name: 'சித்திக் பாஷா', exact: true })).toBeVisible();
+  await main.getByRole('link', { name: 'தலைமைக் குழுவைப் பாருங்கள்' }).click();
+  await expect(main.getByRole('heading', { name: 'நிர்வாகத் தலைமைக் குழு' })).toBeInViewport();
+  await expect(main.getByRole('article')).toHaveCount(3);
+  await expect(main.locator('a[href="/ta/brands"]')).toBeVisible();
 });
