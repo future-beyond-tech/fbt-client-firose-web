@@ -58,10 +58,14 @@ test('catalogue can be filtered, cleared, expanded and switched to a table', asy
   await expect(catalogue.getByRole('status')).toContainText('No products match');
   await catalogue.getByRole('button', { name: 'Clear filters' }).click();
   await expect(catalogue.getByRole('status')).toContainText('Showing 29 of 29');
-  const detail = catalogue.locator('details').first();
-  await detail.locator('summary').click();
-  await expect(detail).toHaveJSProperty('open', true);
-  await expect(catalogue.getByRole('link', { name: /WhatsApp about/ }).first()).toHaveAttribute('href', /^https:\/\//);
+  const trigger = catalogue.getByRole('button', { name: 'View product: Oma Water', exact: true });
+  await trigger.click();
+  const detail = catalogue.getByRole('dialog');
+  await expect(detail).toBeVisible();
+  await expect(detail.getByRole('link', { name: 'Ask on WhatsApp' })).toHaveAttribute('href', /^https:\/\//);
+  await page.keyboard.press('Escape');
+  await expect(detail).not.toBeVisible();
+  await expect(trigger).toBeFocused();
   await catalogue.getByRole('button', { name: 'Femison list view' }).click();
   await expect(catalogue.getByRole('table').getByRole('row')).toHaveCount(30);
 });
@@ -125,4 +129,35 @@ test('home catalogue shortcut lands below the header without floating controls c
   await expect(page).toHaveURL(/\/brochure#neat-fresh-products$/);
   await expect(page.locator('#neat-fresh-products').getByRole('searchbox')).toBeVisible();
   await expect(page.locator('.fe-page-float:visible')).toHaveCount(0);
+});
+
+
+test('the photographed product shelf groups pack sizes and preserves the selected price and enquiry', async ({ page }) => {
+  await page.goto('/brochure#neat-fresh-products');
+  const shelf = page.locator('#neat-fresh-products');
+  const washing = shelf.getByRole('article', { name: 'Washing Liquid', exact: true });
+  await expect(shelf.getByRole('heading', { name: 'Neat & Fresh', exact: true })).toBeInViewport();
+  await expect(washing).toHaveCount(1);
+  await expect(washing.getByText('₹120').filter({ visible: true })).toBeVisible();
+  const photo = washing.getByRole('button', { name: 'View Washing Liquid details' }).locator('img');
+  await expect(photo).toHaveAttribute('src', /n01\.webp$/);
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await washing.getByRole('button', { name: '5 L', exact: true }).click();
+  await expect(washing.getByText('Ask for price').filter({ visible: true })).toBeVisible();
+  await expect(washing.getByText('Shown: 1 L', { exact: true }).first()).toBeVisible();
+  await washing.getByRole('button', { name: 'View product: Washing Liquid' }).click();
+  const wa = washing.getByRole('dialog').getByRole('link', { name: 'Ask on WhatsApp' });
+  expect(decodeURIComponent(await wa.getAttribute('href') ?? '')).toContain('(5 L)');
+  await washing.getByRole('dialog').getByRole('button', { name: '1 L', exact: true }).click();
+  expect(decodeURIComponent(await wa.getAttribute('href') ?? '')).toContain('(1 L)');
+  await washing.getByRole('button', { name: 'Close product details' }).click();
+  await shelf.getByRole('button', { name: 'Kitchen', exact: true }).click();
+  await expect(washing).toHaveCount(0);
+  await expect(shelf.getByRole('article', { name: 'Dishwash Liquid', exact: true })).toHaveCount(1);
+});
+
+test('unphotographed products show an honest fallback instead of stock imagery', async ({ page }) => {
+  await page.goto('/brochure#neat-fresh-products');
+  const match = page.locator('#neat-fresh-products').getByRole('article', { name: 'Lyrizol Floor Cleaner', exact: true });
+  await expect(match.getByRole('button', { name: 'View Lyrizol Floor Cleaner details' })).toContainText('Pack photo unavailable');
 });

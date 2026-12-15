@@ -1,63 +1,40 @@
+import Image from 'next/image';
+import { ArrowDownRight, FileText } from 'lucide-react';
+import { packPhoto } from '../data/photos';
 import styles from '../brochure.module.css';
-import MotionWrapper from '@/app/components/motion/MotionWrapper';
+
+const featured = [
+  { id: 'n01', name: 'Washing Liquid', size: '1 L' },
+  { id: 'n03', name: 'Fabric Conditioner', size: '1 L' },
+  { id: 'n18', name: 'Dishwash Liquid', size: '500 ml' },
+] as const;
 
 export default function BrochureHero() {
   return (
-    <section className={styles.hero} id="hero">
+    <section className={styles.showcaseHero} id="hero">
       <div className={styles.container}>
-        <div className={styles.heroInner}>
-          <MotionWrapper delay={0}>
-            <div className={styles.heroBadge}>
-              Digital Product Catalogue
-            </div>
-          </MotionWrapper>
-
-          <MotionWrapper delay={0.08}>
-            <h1 className={styles.heroTitle}>
-              FIROSE Consumer Products Catalogue
-            </h1>
-          </MotionWrapper>
-
-          <MotionWrapper delay={0.16}>
-            <p className={styles.heroLead}>
-              Explore 55 consumer products across Femison and Neat &amp; Fresh. AURÉVA by FIROSE and FBT are separate divisions and are not included in this catalogue.
-            </p>
-          </MotionWrapper>
-
-          <MotionWrapper delay={0.24}>
-            <div className={styles.heroStats}>
-              <div className={styles.heroStat}>
-                <span className={styles.heroStatValue}>55</span>
-                <span className={styles.heroStatLabel}>Consumer Products</span>
-              </div>
-              <div className={styles.heroStat}>
-                <span className={styles.heroStatValue}>2</span>
-                <span className={styles.heroStatLabel}>Consumer Brands</span>
-              </div>
-              <div className={styles.heroStat}>
-                <span className={styles.heroStatValue}>29</span>
-                <span className={styles.heroStatLabel}>Femison SKUs</span>
-              </div>
-              <div className={styles.heroStat}>
-                <span className={styles.heroStatValue}>26</span>
-                <span className={styles.heroStatLabel}>Neat & Fresh SKUs</span>
-              </div>
-            </div>
-          </MotionWrapper>
-
-          <MotionWrapper delay={0.32}>
-            <div className={styles.heroActions}>
-              <a href="#femison" className={styles.btnPrimary}>
-                Explore Femison
-              </a>
-              <a href="#neat-fresh" className={styles.btnSecondary}>
-                Explore Neat & Fresh
-              </a>
-              <a href="#download" className={styles.btnOutline}>
-                Print / Save as PDF
-              </a>
-            </div>
-          </MotionWrapper>
+        <div className={styles.showcaseGrid}>
+          <div className={styles.showcaseCopy}>
+            <p className={styles.showcaseEyebrow}>FIROSE consumer catalogue</p>
+            <h1>Everyday products.<br />Find your pack.</h1>
+            <p>Browse Neat &amp; Fresh home care and Femison consumer products. Compare 55 pack options and enquire about the one you need.</p>
+            <nav className={styles.showcaseLinks} aria-label="Browse catalogue">
+              <a href="#neat-fresh-products" className={styles.shelfAction}>Explore Neat &amp; Fresh <ArrowDownRight size={17} aria-hidden="true" /></a>
+              <a href="#femison-products" className={styles.showcaseAlt}>Explore Femison <ArrowDownRight size={17} aria-hidden="true" /></a>
+            </nav>
+            <a href="#download" className={styles.showcasePrint}><FileText size={17} aria-hidden="true" /> Print or save the catalogue</a>
+          </div>
+          <div className={styles.showcasePhotos} aria-label="Featured Neat & Fresh products">
+            {featured.map(item => (
+              <figure key={item.id}>
+                <div className={styles.featurePhoto}>
+                  <Image src={packPhoto(item.id)!} alt={`${item.name}, ${item.size}`}
+                    fill unoptimized sizes="(max-width: 700px) 28vw, 175px" className={styles.packPhoto} />
+                </div>
+                <figcaption>{item.name}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
     </section>

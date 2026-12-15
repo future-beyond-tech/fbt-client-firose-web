@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { LayoutGrid, List, Search } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import styles from '../brochure.module.css';
 import ProductCard from './ProductCard';
@@ -12,40 +13,48 @@ interface ProductGridProps {
   brand: BrandMeta;
 }
 
+const normalized = (value: string) => value.toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, '');
+const groupKey = (product: Product) => `${product.category}:${product.name}`;
+const featuredOrder = ['n01', 'n03', 'n18', 'n07'];
+
 export default function ProductGrid({ products, brand }: ProductGridProps) {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState<ProductCategory | 'all'>('all');
   const [view, setView] = useState<'cards' | 'list'>('cards');
 
-  // Filter products by category and search
   const filtered = useMemo(() => {
-    return products.filter((product) => {
-      // Filter by category
-      if (activeCategory !== 'all' && product.category !== activeCategory) {
-        return false;
-      }
-
-      // Filter by search (case-insensitive)
-      if (search.trim()) {
-        const searchLower = search.trim().toLocaleLowerCase();
-        const matchesName = product.name.toLowerCase().includes(searchLower);
-        const matchesVariant = product.variant?.toLowerCase().includes(searchLower) ?? false;
-        const matchesSize = product.size?.toLowerCase().includes(searchLower) ?? false;
-
-        if (!matchesName && !matchesVariant && !matchesSize) {
-          return false;
-        }
-      }
-
-      return true;
+    const query = search.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    return products.filter(product => {
+      if (activeCategory !== 'all' && product.category !== activeCategory) return false;
+      const label = brand.categories.find(category => category.key === product.category)?.label ?? '';
+      const haystack = normalized(`${product.name} ${product.variant} ${product.size} ${label}`);
+      return query.every(term => haystack.includes(normalized(term)));
     });
-  }, [products, activeCategory, search]);
+  }, [products, brand, activeCategory, search]);
+  const ranges = new Map<string, Product[]>();
+  for (const product of filtered) {
+    const key = groupKey(product);
+    const range = ranges.get(key);
+    if (range) range.push(product);
+    else ranges.set(key, [product]);
+  }
+
+  // Lead with four photographed Neat & Fresh products on the main shelf.
+  const orderedRanges = Array.from(ranges);
+  if (brand.id === 'neat-fresh' && activeCategory === 'all' && !search.trim()) {
+    const position = (product: Product) => {
+      const index = featuredOrder.indexOf(product.id);
+      return index < 0 ? featuredOrder.length : index;
+    };
+    orderedRanges.sort(([, a], [, b]) => position(a[0]) - position(b[0]));
+  }
 
   return (
-    <section aria-label={`${brand.name} products`}>
+    <section className={styles.shelf} aria-label={`${brand.name} products`}>
       {/* Grid Controls */}
       <div className={styles.gridControls}>
-        {/* Search Input */}
+        <div className={styles.shelfSearch}>
+        <Search size={18} aria-hidden="true" />
         <input
           type="search"
           className={styles.searchInput}
@@ -54,6 +63,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
           onChange={(e) => setSearch(e.target.value)}
           aria-label={`Search ${brand.name} products`}
         />
+        </div>
 
         {/* Filter Chips */}
         <div className={styles.filterChips}>
@@ -73,7 +83,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
               onClick={() => setActiveCategory(cat.key as ProductCategory)}
               aria-pressed={activeCategory === cat.key}
             >
-              {cat.emoji} {cat.label}
+              {cat.label}
             </button>
           ))}
         </div>
@@ -87,7 +97,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
             aria-label={`${brand.name} card view`}
             aria-pressed={view === 'cards'}
           >
-            ▦
+            <LayoutGrid size={18} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -96,7 +106,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
             aria-label={`${brand.name} list view`}
             aria-pressed={view === 'list'}
           >
-            ☰
+            <List size={18} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -104,7 +114,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
       <p className={styles.productCount} role="status">
         {filtered.length === 0
           ? 'No products match the current filters.'
-          : `Showing ${filtered.length} of ${products.length} products`}
+          : `Showing ${filtered.length} of ${products.length} packs · ${ranges.size} products`}
       </p>
       {filtered.length === 0 && (
         <button type="button" className={styles.chip} onClick={() => { setSearch(''); setActiveCategory('all'); }}>
@@ -115,8 +125,10 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
       {/* Cards View */}
       {view === 'cards' && (
         <div className={styles.productGrid}>
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {orderedRanges.map(([key, packs]) => (
+            <ProductCard key={key} packs={packs}
+              photoPacks={products.filter(product => groupKey(product) === key)}
+              category={brand.categories.find(category => category.key === packs[0].category)?.label ?? packs[0].variant} />
           ))}
         </div>
       )}
@@ -149,7 +161,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
                     <td>{product.name}</td>
                     <td>{product.variant || '\u2014'}</td>
                     <td>{product.size || '\u2014'}</td>
-                    <td>{product.mrp !== null ? `\u20B9${product.mrp}` : 'TBD'}</td>
+                    <td>{product.mrp !== null ? `\u20B9${product.mrp}` : 'Ask for price'}</td>
                     <td>
                       <a
                         href={whatsappUrl}

@@ -34,25 +34,20 @@ export default function BrochurePage() {
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <BrochureHero />
 
-      {/* ── Femison Brand Section ────────────────────────────────────────── */}
-      <BrandShowcase
-        brand={femisonMeta}
-        productCount={femisonProducts.length}
-        index={1}
-      />
-      <section className={styles.container} id="femison-products">
-        <ProductGrid products={femisonProducts} brand={femisonMeta} />
-      </section>
-
-      {/* ── Neat & Fresh Brand Section ───────────────────────────────────── */}
-      <BrandShowcase
-        brand={neatFreshMeta}
-        productCount={neatFreshProducts.length}
-        index={2}
-      />
-      <section className={styles.container} id="neat-fresh-products">
-        <ProductGrid products={neatFreshProducts} brand={neatFreshMeta} />
-      </section>
+      <div className={styles.container + ' ' + styles.shelfLayout}>
+        <section id="neat-fresh">
+          <div id="neat-fresh-products">
+            <BrandShowcase brand={neatFreshMeta} productCount={neatFreshProducts.length} />
+            <ProductGrid products={neatFreshProducts} brand={neatFreshMeta} />
+          </div>
+        </section>
+        <section id="femison">
+          <div id="femison-products">
+            <BrandShowcase brand={femisonMeta} productCount={femisonProducts.length} />
+            <ProductGrid products={femisonProducts} brand={femisonMeta} />
+          </div>
+        </section>
+      </div>
 
       {/* ── Contact ──────────────────────────────────────────────────────── */}
       <BrochureContact />
