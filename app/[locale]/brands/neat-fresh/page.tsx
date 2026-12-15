@@ -111,25 +111,25 @@ export default function NeatFresh() {
       <MotionWrapper delay={0.28}>
         <section className="fe-panel p-5 sm:p-7">
           <header className="grid gap-2">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#b59f75]">Key Metrics</p>
-            <h2 className="text-3xl font-normal text-[#f8f1e3] sm:text-4xl">Neat &amp; Fresh at a Glance</h2>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#8e4d37]">Key Metrics</p>
+            <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">Neat &amp; Fresh at a Glance</h2>
           </header>
           <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <article className="rounded-2xl border border-[#e0c89331] bg-[#15120eb5] p-4 text-center">
-              <p className="text-2xl font-medium text-[#f8f1e3]" style={{ fontFamily: 'var(--font-display)' }}>26</p>
-              <p className="mt-1 text-sm text-[#b7ac97]">Catalogue SKUs</p>
+            <article className="rounded-2xl border border-[#20372c28] bg-[#eff2e9] p-4 text-center">
+              <p className="text-2xl font-medium text-[#20372c]" style={{ fontFamily: 'var(--font-display)' }}>26</p>
+              <p className="mt-1 text-sm text-[#53665c]">Catalogue SKUs</p>
             </article>
-            <article className="rounded-2xl border border-[#e0c89331] bg-[#15120eb5] p-4 text-center">
-              <p className="text-2xl font-medium text-[#f8f1e3]" style={{ fontFamily: 'var(--font-display)' }}>5</p>
-              <p className="mt-1 text-sm text-[#b7ac97]">Catalogue Categories</p>
+            <article className="rounded-2xl border border-[#20372c28] bg-[#eff2e9] p-4 text-center">
+              <p className="text-2xl font-medium text-[#20372c]" style={{ fontFamily: 'var(--font-display)' }}>5</p>
+              <p className="mt-1 text-sm text-[#53665c]">Catalogue Categories</p>
             </article>
-            <article className="rounded-2xl border border-[#e0c89331] bg-[#15120eb5] p-4 text-center">
-              <p className="text-xl font-medium text-[#f8f1e3]" style={{ fontFamily: 'var(--font-display)' }}>Housekeeping</p>
-              <p className="mt-1 text-sm text-[#b7ac97]">Portfolio Position</p>
+            <article className="rounded-2xl border border-[#20372c28] bg-[#eff2e9] p-4 text-center">
+              <p className="text-xl font-medium text-[#20372c]" style={{ fontFamily: 'var(--font-display)' }}>Housekeeping</p>
+              <p className="mt-1 text-sm text-[#53665c]">Portfolio Position</p>
             </article>
-            <article className="rounded-2xl border border-[#e0c89331] bg-[#15120eb5] p-4 text-center">
-              <p className="text-xl font-medium text-[#f8f1e3]" style={{ fontFamily: 'var(--font-display)' }}>Pack-Led</p>
-              <p className="mt-1 text-sm text-[#b7ac97]">Usage Information</p>
+            <article className="rounded-2xl border border-[#20372c28] bg-[#eff2e9] p-4 text-center">
+              <p className="text-xl font-medium text-[#20372c]" style={{ fontFamily: 'var(--font-display)' }}>Pack-Led</p>
+              <p className="mt-1 text-sm text-[#53665c]">Usage Information</p>
             </article>
           </div>
         </section>

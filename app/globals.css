@@ -10,8 +10,8 @@
   --fe-sage: #e4e9de;
   --fe-ink: #20372c;
   --fe-ink-soft: #53665c;
-  --fe-ink-muted: #6f7e75;
-  --fe-terracotta: #a35d43;
+  --fe-ink-muted: #53665c;
+  --fe-terracotta: #894b36;
   --fe-primary: #20372c;
   --fe-primary-strong: #14261d;
   --fe-accent: #a35d43;
@@ -48,7 +48,7 @@
   --fe-gold-80: rgba(224, 200, 147, 0.80);
 
   /* WCAG-safe muted text (replaces #8a7e68 and #7d745f) */
-  --fe-ink-faint: #7d8982;
+  --fe-ink-faint: #586b60;
 
   /* Dark surface variants */
   --fe-bg-deep: #20372c;
@@ -675,3 +675,24 @@
   }
 }
 /* End global styles. */
+
+/* Keep anchor destinations and keyboard focus clear of the sticky header. */
+html {
+  scroll-padding-top: 6.75rem;
+}
+
+main {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: none) {
+  :where(.fe-panel, .fe-panel-strong):hover {
+    transform: none;
+  }
+}
+
+/* Catalogue cards already have contact actions; floating buttons should never cover them. */
+body:has(#femison-products) .fe-page-float {
+  display: none;
+}

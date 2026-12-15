@@ -50,7 +50,6 @@ export default async function BrandsOverview() {
   const tBrands = await getTranslations('brands');
   const tNav = await getTranslations('nav');
   const tCommon = await getTranslations('common');
-  const tDivisionCard = await getTranslations('divisionCard');
   const tDivisions = await getTranslations('divisions');
 
   return (
@@ -59,7 +58,7 @@ export default async function BrandsOverview() {
       <MotionWrapper delay={0.04}>
         <section className={styles.portfolioHero}>
           <p className={styles.brandItemTag}>{tBrands('divisionArchitecture')}</p>
-          <h2 className={styles.portfolioHeroTitle}>{tBrands('exploreEvery')}</h2>
+          <h1 className={styles.portfolioHeroTitle}>{tBrands('title')}</h1>
           <p className={styles.portfolioHeroLead}>{tBrands('brandsIntro')}</p>
 
           <div className={styles.chipRow}>
@@ -107,12 +106,12 @@ export default async function BrandsOverview() {
                   <Link
                     href={divisionPageHref}
                     className={styles.brandVisualMediaLink}
-                    aria-label={tDivisionCard('openDivision', { name: publicDivisionName })}
+                    aria-label={`${publicDivisionCategory}: ${publicDivisionName}`}
                   >
                     <div className={styles.brandVisualMedia}>
                       <Image
                         src={division.image}
-                        alt={division.imageAlt}
+                        alt=""
                         fill
                         className={styles.brandVisualImage}
                         sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw"
@@ -123,7 +122,7 @@ export default async function BrandsOverview() {
                   </Link>
 
                   <div className={styles.brandVisualBody}>
-                    <h3 className={titleClass}>{publicDivisionName}</h3>
+                    <h2 className={titleClass}>{publicDivisionName}</h2>
                     <p className={focusClass}>{isTech ? tBrands('technologyDivision') : tBrands('consumerDivision')}</p>
                     <p className={descriptionClass}>{publicDivisionDescription}</p>
 
@@ -132,7 +131,7 @@ export default async function BrandsOverview() {
                       target="_self"
                       rel="noopener noreferrer"
                       className={actionClass}
-                      aria-label={tDivisionCard('visitExternal', { name: publicDivisionName })}
+                      aria-label={`${ctaLabel}: ${publicDivisionName}`}
                     >
                       {ctaLabel}
                       <ExternalLinkIcon className="h-4 w-4" />

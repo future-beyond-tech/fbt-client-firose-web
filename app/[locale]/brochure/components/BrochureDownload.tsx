@@ -12,70 +12,11 @@ interface CatalogueProduct {
   mrp: number | null;
 }
 
-export default function BrochureDownload() {
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleDownload = useCallback(async (type: 'full' | 'femison' | 'neat-fresh') => {
-    if (isLoading) return;
-
-    // Open immediately from the user gesture so popup blockers do not suppress the catalogue.
-    const win = window.open('', '_blank');
-    if (!win) {
-      alert('Please allow popups to open the printable catalogue.');
-      return;
-    }
-
-    setIsLoading(true);
-    try {
-      // Dynamically import products data
-      const { femisonProducts, neatFreshProducts, allProducts } = await import(
-        '../data/products'
-      );
-
-      // Select products based on type
-      let products: CatalogueProduct[] = [];
-      let catalogueTitle = '';
-      let catalogueSubtitle = '';
-
-      switch (type) {
-        case 'full':
-          products = allProducts;
-          catalogueTitle = 'FIROSE Consumer Products Catalogue';
-          catalogueSubtitle = 'Complete product list — Femison + Neat & Fresh (55 products)';
-          break;
-        case 'femison':
-          products = femisonProducts;
-          catalogueTitle = 'Femison Catalogue';
-          catalogueSubtitle = 'Consumer care, personal care, and nutrition products (29 SKUs)';
-          break;
-        case 'neat-fresh':
-          products = neatFreshProducts;
-          catalogueTitle = 'Neat & Fresh Catalogue';
-          catalogueSubtitle = 'Home Care & Cleaning products (26 SKUs)';
-          break;
-      }
-
-      // Generate HTML for printable catalogue
-      const html = generateCatalogueHTML(catalogueTitle, catalogueSubtitle, products);
-
-      // Open in new window and print
-      win.document.write(html);
-      win.document.close();
-      win.print();
-    } catch (error) {
-      console.error('Error downloading catalogue:', error);
-      win.close();
-      alert('Unable to generate catalogue. Please try again.');
-    } finally {
-      setIsLoading(false);
-    }
-  }, [isLoading]);
-
-  const generateCatalogueHTML = (
+function generateCatalogueHTML(
     title: string,
     subtitle: string,
     products: CatalogueProduct[]
-  ): string => {
+  ): string {
     const currentDate = new Date().toLocaleDateString('en-IN', {
       year: 'numeric',
       month: 'long',
@@ -302,7 +243,66 @@ export default function BrochureDownload() {
     </body>
     </html>
     `;
-  };
+  }
+
+export default function BrochureDownload() {
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleDownload = useCallback(async (type: 'full' | 'femison' | 'neat-fresh') => {
+    if (isLoading) return;
+
+    // Open immediately from the user gesture so popup blockers do not suppress the catalogue.
+    const win = window.open('', '_blank');
+    if (!win) {
+      alert('Please allow popups to open the printable catalogue.');
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      // Dynamically import products data
+      const { femisonProducts, neatFreshProducts, allProducts } = await import(
+        '../data/products'
+      );
+
+      // Select products based on type
+      let products: CatalogueProduct[] = [];
+      let catalogueTitle = '';
+      let catalogueSubtitle = '';
+
+      switch (type) {
+        case 'full':
+          products = allProducts;
+          catalogueTitle = 'FIROSE Consumer Products Catalogue';
+          catalogueSubtitle = 'Complete product list — Femison + Neat & Fresh (55 products)';
+          break;
+        case 'femison':
+          products = femisonProducts;
+          catalogueTitle = 'Femison Catalogue';
+          catalogueSubtitle = 'Consumer care, personal care, and nutrition products (29 SKUs)';
+          break;
+        case 'neat-fresh':
+          products = neatFreshProducts;
+          catalogueTitle = 'Neat & Fresh Catalogue';
+          catalogueSubtitle = 'Home Care & Cleaning products (26 SKUs)';
+          break;
+      }
+
+      // Generate HTML for printable catalogue
+      const html = generateCatalogueHTML(catalogueTitle, catalogueSubtitle, products);
+
+      // Open in new window and print
+      win.document.write(html);
+      win.document.close();
+      win.print();
+    } catch (error) {
+      console.error('Error downloading catalogue:', error);
+      win.close();
+      alert('Unable to generate catalogue. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  }, [isLoading]);
 
   return (
     <section id="download" className={styles.downloadSection}>
@@ -311,7 +311,7 @@ export default function BrochureDownload() {
           <div className={styles.sectionEyebrow}>Download</div>
           <h2 className={styles.sectionTitle}>Product Catalogues</h2>
           <p className={styles.sectionLead}>
-            Download our product catalogues as PDF for offline use, WhatsApp sharing, or distributor presentations.
+            Open a print-ready catalogue. Choose Print or Save as PDF in your browser.
           </p>
         </div>
 
@@ -335,7 +335,7 @@ export default function BrochureDownload() {
                   opacity: isLoading ? 0.6 : 1,
                 }}
               >
-                {isLoading ? 'Preparing...' : 'Download PDF'}
+                {isLoading ? 'Preparing...' : 'Print or save PDF'}
               </button>
             </div>
           </MotionWrapper>
@@ -362,7 +362,7 @@ export default function BrochureDownload() {
                   opacity: isLoading ? 0.6 : 1,
                 }}
               >
-                {isLoading ? 'Preparing...' : 'Download PDF'}
+                {isLoading ? 'Preparing...' : 'Print or save PDF'}
               </button>
             </div>
           </MotionWrapper>
@@ -391,7 +391,7 @@ export default function BrochureDownload() {
                   opacity: isLoading ? 0.6 : 1,
                 }}
               >
-                {isLoading ? 'Preparing...' : 'Download PDF'}
+                {isLoading ? 'Preparing...' : 'Print or save PDF'}
               </button>
             </div>
           </MotionWrapper>

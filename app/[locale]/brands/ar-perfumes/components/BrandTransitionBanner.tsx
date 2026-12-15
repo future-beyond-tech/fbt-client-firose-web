@@ -51,7 +51,6 @@ export default async function BrandTransitionBanner() {
             target="_self"
             rel="noopener noreferrer"
             className={styles.transitionButton}
-            aria-label={`Visit ${aurevaBrand.displayName} fragrance website`}
           >
             {isTamil ? 'நறுமணத் தளத்தைப் பாருங்கள்' : 'Visit fragrance website'}
             <svg

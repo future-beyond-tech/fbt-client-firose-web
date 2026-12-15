@@ -1,6 +1,6 @@
 export default function Loading() {
   return (
-    <main className="fe-main" aria-label="Loading content">
+    <div className="fe-main" aria-hidden="true">
       <div className="grid gap-6">
         {/* Hero skeleton */}
         <div className="fe-skeleton h-[320px] sm:h-[400px]" />
@@ -13,6 +13,6 @@ export default function Loading() {
         </div>
         <div className="fe-skeleton h-64" />
       </div>
-    </main>
+    </div>
   );
 }

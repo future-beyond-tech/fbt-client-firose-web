@@ -26,12 +26,11 @@
 
 .hero {
   position: relative;
-  min-height: 80vh;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(5rem, 10vw, 8rem) 0 clamp(3rem, 6vw, 5rem);
+  padding: clamp(2.25rem, 5vw, 5rem) 0;
   background:
     radial-gradient(ellipse 70% 55% at 50% 30%, rgba(200, 168, 107, 0.10) 0%, transparent 70%),
     linear-gradient(180deg, #0c0a08 0%, #110e0b 100%);
@@ -367,53 +366,50 @@
 
 .productGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 1.2rem;
 }
 
-/* ─── PRODUCT CARD (3D FLIP) ──────────────────────────────────────────────── */
-
-.cardWrap {
-  perspective: 1200px;
-  height: 370px;
+/* Product details use native disclosure, not hover or a hidden reverse face. */
+.catalogueCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--fe-line);
+  border-radius: var(--radius-card);
+  overflow: clip;
+  background: #fffdf8;
 }
 
-.card {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.4, 0.0, 0.2, 1);
+.catalogueCard .cardImage {
+  min-height: 7rem;
 }
 
-.cardWrap:hover .card,
-.cardWrap:focus-within .card {
-  transform: rotateY(180deg);
+.catalogueCard .cardBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.cardFront,
-.cardBack {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  border: 1px solid rgba(224, 200, 147, 0.20);
-  border-radius: 18px;
-  overflow: hidden;
-  display: grid;
+.catalogueCard .cardBackActions {
+  margin-top: auto;
+  padding-top: 0.6rem;
 }
 
-.cardFront {
-  background: rgba(19, 16, 12, 0.76);
-  grid-template-rows: 180px 1fr;
+.productDetails summary {
+  min-height: var(--tap-min);
+  align-content: center;
+  color: var(--fe-ink);
+  cursor: pointer;
+  font-weight: 600;
 }
 
-.cardBack {
-  background: rgba(19, 16, 12, 0.92);
-  transform: rotateY(180deg);
-  padding: 1.2rem;
-  grid-template-rows: auto 1fr auto;
-  gap: 0.65rem;
+.productDetails[open] > ul {
+  padding-bottom: 0.5rem;
 }
+
+.tableScroll { overflow-x: auto; }
 
 /* card front – image area */
 .cardImage {
@@ -433,6 +429,8 @@
   position: absolute;
   top: 0.6rem;
   left: 0.6rem;
+  background: #fffdf8;
+  color: var(--fe-ink);
   border-radius: 4px;
   padding: 0.18rem 0.5rem;
   font-size: 0.6rem;
@@ -975,9 +973,7 @@
   box-shadow: 0 14px 32px rgba(32, 55, 44, 0.07);
 }
 
-.categoryCard,
-.cardFront,
-.cardBack {
+.categoryCard {
   border-color: rgba(32, 55, 44, 0.16);
   background: #fffdf8;
 }
@@ -1074,3 +1070,6 @@
 .contactInfo li strong {
   color: var(--fe-ink);
 }
+
+.btnWhatsapp, .btnWhatsapp:hover { background: #11613d; color: #fff; }
+.productCount { margin-bottom: 0.6rem; }

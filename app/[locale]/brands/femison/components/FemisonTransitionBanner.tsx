@@ -39,7 +39,6 @@ export default function FemisonTransitionBanner() {
             target="_self"
             rel="noopener noreferrer"
             className={styles.transitionButton}
-            aria-label="Visit Femison website"
           >
             Visit femison.in
             <svg

@@ -37,7 +37,6 @@ export default function FbtTransitionBanner() {
             target="_self"
             rel="noopener noreferrer"
             className={styles.transitionButton}
-            aria-label="Visit Future Beyond Technology website"
           >
             Visit futurebeyondtech.com
             <svg

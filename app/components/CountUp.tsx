@@ -16,10 +16,7 @@ export default function CountUp({ end, suffix = '', duration = 1500 }: CountUpPr
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (reduceMotion) {
-      setCount(end);
-      return;
-    }
+    if (reduceMotion) return;
 
     const element = ref.current;
     if (!element) return;
@@ -54,7 +51,7 @@ export default function CountUp({ end, suffix = '', duration = 1500 }: CountUpPr
 
   return (
     <span ref={ref}>
-      {count}{suffix}
+      {reduceMotion ? end : count}{suffix}
     </span>
   );
 }

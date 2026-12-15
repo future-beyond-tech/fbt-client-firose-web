@@ -48,7 +48,6 @@ export default function BrandTransitionBanner() {
             target="_self"
             rel="noopener noreferrer"
             className={styles.transitionButton}
-            aria-label="Visit Neat & Fresh new website"
           >
             Visit New Website
             <svg

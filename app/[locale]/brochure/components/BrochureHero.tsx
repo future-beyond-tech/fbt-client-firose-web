@@ -27,7 +27,7 @@ export default function BrochureHero() {
           <MotionWrapper delay={0.24}>
             <div className={styles.heroStats}>
               <div className={styles.heroStat}>
-                <span className={styles.heroStatValue}>55+</span>
+                <span className={styles.heroStatValue}>55</span>
                 <span className={styles.heroStatLabel}>Consumer Products</span>
               </div>
               <div className={styles.heroStat}>
@@ -54,7 +54,7 @@ export default function BrochureHero() {
                 Explore Neat & Fresh
               </a>
               <a href="#download" className={styles.btnOutline}>
-                Download PDF
+                Print / Save as PDF
               </a>
             </div>
           </MotionWrapper>

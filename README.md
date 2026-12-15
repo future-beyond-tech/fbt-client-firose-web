@@ -4,7 +4,7 @@ A corporate website for **FIROSE Enterprises**, established in 2018 and operatin
 
 ## Overview
 
-FIROSE Enterprises operates AURÉVA by FIROSE, Femison, Neat & Fresh, and Future Beyond Technology (FBT). The consumer-products catalogue covers the 55+ products presented under Femison and Neat & Fresh; it does not represent the AURÉVA by FIROSE or FBT portfolios.
+FIROSE Enterprises operates AURÉVA by FIROSE, Femison, Neat & Fresh, and Future Beyond Technology (FBT). The consumer-products catalogue covers the 55 products presented under Femison and Neat & Fresh; it does not represent the AURÉVA by FIROSE or FBT portfolios.
 
 ### Operating Divisions
 - **AURÉVA by FIROSE:** Affordable premium fragrances with the brand line “Be remembered.” The legacy `/brands/ar-perfumes` route remains available for link continuity.
@@ -26,7 +26,7 @@ FIROSE Enterprises operates AURÉVA by FIROSE, Femison, Neat & Fresh, and Future
 ## Getting Started
 
 ### Requirements
-- **Node.js:** 18.x or later (recommended 20+)
+- **Node.js:** 20.9 or later (22 LTS or newer recommended)
 - **Package Manager:** npm (or yarn/pnpm)
 
 ### Setup & Run
@@ -63,6 +63,7 @@ FIROSE Enterprises operates AURÉVA by FIROSE, Femison, Neat & Fresh, and Future
 - `npm run start`: Starts the production server.
 - `npm run lint`: Runs ESLint for code quality checks.
 - `npm run typecheck`: Runs the TypeScript compiler without emitting files.
+- `npm run test:site`: Checks all 18 routes in five locales on phone and desktop. Build first with `npm run build` and install Chromium with `npx playwright install chromium`. Set `SITE_BASE_URL` to check an existing deployment. Enquiry submission is intercepted; no real message is sent.
 
 ---
 

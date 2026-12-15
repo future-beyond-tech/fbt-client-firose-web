@@ -7,7 +7,7 @@ import {
   type MotionProps,
   type Variants,
 } from 'framer-motion';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   fadeIn,
   fadeInUp,
@@ -100,12 +100,6 @@ export default function MotionWrapper({
     amount,
   });
   const reduceMotion = useReducedMotion();
-  const [hasHydrated, setHasHydrated] = useState(false);
-
-  useEffect(() => {
-    setHasHydrated(true);
-  }, []);
-
   const variants = useMemo(() => {
     if (staggerChildren > 0) {
       return applyMotionTiming(staggerContainer, delay, staggerChildren);
@@ -136,8 +130,8 @@ export default function MotionWrapper({
       ref={rootRef}
       className={className}
       variants={variants}
-      initial="hidden"
-      animate={hasHydrated && reduceMotion ? 'visible' : isInView ? 'visible' : 'hidden'}
+      initial={false}
+      animate={reduceMotion || isInView ? 'visible' : undefined}
       {...rest}
     >
       {children}

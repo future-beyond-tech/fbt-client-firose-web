@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { storyText } from './story/copy';
 import { Link } from '@/i18n/navigation';
 import MotionWrapper from '@/app/components/motion/MotionWrapper';
 import { corporateVisuals } from '@/app/lib/brandVisuals';
@@ -55,7 +56,8 @@ function ExternalLinkIcon({ className }: Readonly<{ className?: string }>) {
   );
 }
 
-export default function CorporateStory() {
+export default function CorporateStory({ locale }: { locale: string }) {
+  const text = (value: string) => storyText(locale, value);
   return (
     <>
       <MotionWrapper delay={0.04}>
@@ -75,50 +77,49 @@ export default function CorporateStory() {
         <div className="relative grid gap-8 p-5 sm:p-7 lg:grid-cols-[1.14fr_0.86fr] lg:gap-10 lg:p-10">
           <header className="grid content-start gap-4">
             <p className="inline-flex w-fit items-center rounded-full border border-[#20372c35] bg-[#f8f5ee] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-[#80503e]">
-              Established 2018 · Roots Since 1980
+              {text('Established 2018 · Roots Since 1980')}
             </p>
 
             <h1 className="max-w-[18ch] text-balance text-4xl font-normal leading-[1.05] text-[#20372c] sm:text-5xl lg:text-6xl">
-              Our Story
+              {text('Our Story')}
             </h1>
 
             <p className="max-w-[66ch] text-sm leading-relaxed text-[#43584b] sm:text-base">
-              FIROSE Enterprises was established in 2018, building on business and product heritage that dates back to
-              1980. Today, its four divisions span consumer products and enterprise technology.
+              {text('FIROSE Enterprises was established in 2018, building on business and product heritage that dates back to 1980. Today, its four divisions span consumer products and enterprise technology.')}
             </p>
 
             <div className="flex flex-wrap gap-2 pt-1">
               <Link href="/about" className="fe-link-chip">
-                Back to About
-              </Link>
+              {text('Back to About')}
+            </Link>
               <Link href="/brands" className="fe-link-chip">
-                Explore Divisions
-              </Link>
+              {text('Explore Divisions')}
+            </Link>
               <a
                 href={FBT_WEBSITE_URL}
                 target="_self"
                 rel="noopener noreferrer"
                 className="fe-btn-primary inline-flex items-center gap-1.5"
-                aria-label="Visit Future Beyond Technology website"
+                aria-label={`${text('Visit FBT')} (Future Beyond Technology)`}
               >
-                Visit FBT
-                <ExternalLinkIcon className="h-4 w-4" />
+              {text('Visit FBT')}
+            <ExternalLinkIcon className="h-4 w-4" />
               </a>
             </div>
           </header>
 
           <div className="grid gap-2 self-end">
             <article className="rounded-2xl border border-[#20372c28] bg-[#f8f5ee] px-4 py-3">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">Enterprise Position</p>
-              <p className="mt-1 text-base font-medium text-[#20372c]">Multi-Division Group</p>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">{text('Enterprise Position')}</p>
+              <p className="mt-1 text-base font-medium text-[#20372c]">{text('Multi-Division Group')}</p>
             </article>
             <article className="rounded-2xl border border-[#20372c28] bg-[#f8f5ee] px-4 py-3">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">Operating Strength</p>
-              <p className="mt-1 text-base font-medium text-[#20372c]">Consumer Products + Technology</p>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">{text('Operating Strength')}</p>
+              <p className="mt-1 text-base font-medium text-[#20372c]">{text('Consumer Products + Technology')}</p>
             </article>
             <article className="rounded-2xl border border-[#20372c28] bg-[#f8f5ee] px-4 py-3">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">Growth Lens</p>
-              <p className="mt-1 text-base font-medium text-[#20372c]">Quality-Led Expansion</p>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">{text('Growth Lens')}</p>
+              <p className="mt-1 text-base font-medium text-[#20372c]">{text('Quality-Led Expansion')}</p>
             </article>
           </div>
         </div>
@@ -128,20 +129,20 @@ export default function CorporateStory() {
       <MotionWrapper delay={0.1}>
         <section className="fe-panel p-5 sm:p-7">
         <header className="grid gap-2">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#80503e]">Timeline</p>
-          <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">The FIROSE Evolution</h2>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#80503e]">{text('Timeline')}</p>
+          <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">{text('The FIROSE Evolution')}</h2>
           <p className="max-w-[72ch] text-[#43584b]">
-            Every chapter strengthened our ability to serve markets with confidence, consistency, and category precision.
-          </p>
+              {text('Every chapter strengthened our ability to serve markets with confidence, consistency, and category precision.')}
+            </p>
         </header>
 
         <ol className="mt-5 grid gap-3 lg:grid-cols-3">
           {storyMilestones.map((milestone) => (
             <li key={milestone.year}>
               <article className="group h-full rounded-2xl border border-[#20372c28] bg-[#f8f5ee] p-4 transition duration-500 hover:-translate-y-0.5 hover:border-[#20372c70] hover:bg-[#e4e9de]">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">{milestone.year}</p>
-                <h3 className="mt-2 text-2xl font-normal text-[#20372c]">{milestone.title}</h3>
-                <p className="mt-2 text-sm text-[#43584b]">{milestone.text}</p>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">{text(milestone.year)}</p>
+                <h3 className="mt-2 text-2xl font-normal text-[#20372c]">{text(milestone.title)}</h3>
+                <p className="mt-2 text-sm text-[#43584b]">{text(milestone.text)}</p>
               </article>
             </li>
           ))}
@@ -164,26 +165,24 @@ export default function CorporateStory() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#090807ea] via-[#090807a8] to-transparent" />
             </div>
             <p className="absolute bottom-3 left-3 rounded-full border border-[#20372c35] bg-[#f8f5ee] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[#20372c]">
-              Built on Process Discipline
+              {text('Built on Process Discipline')}
             </p>
           </div>
 
           <article className="rounded-3xl border border-[#20372c28] bg-[#f8f5ee] p-5 sm:p-6">
-            <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">From Product to Platform</h2>
+            <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">{text('From Product to Platform')}</h2>
             <p className="mt-3 text-sm leading-relaxed text-[#43584b] sm:text-base">
-              FIROSE is not just a brand owner. We are a systems-driven enterprise that designs category-focused product
-              experiences while building durable operating capability behind every division.
+              {text('FIROSE is not just a brand owner. We are a systems-driven enterprise that designs category-focused product experiences while building durable operating capability behind every division.')}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#43584b] sm:text-base">
-              This is how the group presents heritage consumer products and enterprise technology under one corporate
-              identity while keeping each division distinct.
+              {text('This is how the group presents heritage consumer products and enterprise technology under one corporate identity while keeping each division distinct.')}
             </p>
 
             <div className="mt-5 grid gap-2 sm:grid-cols-3">
               {storyPrinciples.map((item) => (
                 <article key={item.title} className="rounded-2xl border border-[#20372c28] bg-[#eff2e9] p-3">
-                  <h3 className="text-xl font-normal text-[#20372c]">{item.title}</h3>
-                  <p className="mt-1 text-sm text-[#43584b]">{item.text}</p>
+                  <h3 className="text-xl font-normal text-[#20372c]">{text(item.title)}</h3>
+                  <p className="mt-1 text-sm text-[#43584b]">{text(item.text)}</p>
                 </article>
               ))}
             </div>
@@ -196,13 +195,12 @@ export default function CorporateStory() {
         <section className="fe-panel p-5 sm:p-7 lg:p-8">
         <div className="grid gap-5 lg:grid-cols-[0.96fr_1.04fr] lg:items-center">
           <article className="rounded-3xl border border-[#20372c28] bg-[#f8f5ee] p-5 sm:p-6">
-            <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">Looking Ahead</h2>
+            <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">{text('Looking Ahead')}</h2>
             <p className="mt-3 text-sm leading-relaxed text-[#43584b] sm:text-base">
-              FIROSE is continuing to develop its consumer-product categories and technology capability through its four
-              operating divisions.
+              {text('FIROSE is continuing to develop its consumer-product categories and technology capability through its four operating divisions.')}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#43584b] sm:text-base">
-              We continue to scale responsibly while preserving the core values that shaped our journey from day one.
+              {text('We continue to scale responsibly while preserving the core values that shaped our journey from day one.')}
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2">
@@ -212,11 +210,11 @@ export default function CorporateStory() {
                 rel="noopener noreferrer"
                 className="fe-btn-primary"
               >
-                Visit IndiaMART
-              </a>
+              {text('Visit IndiaMART')}
+            </a>
               <Link href="/contact" className="fe-link-chip">
-                Contact Corporate Team
-              </Link>
+              {text('Contact Corporate Team')}
+            </Link>
             </div>
           </article>
 
@@ -232,7 +230,7 @@ export default function CorporateStory() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#090807ea] via-[#090807a8] to-transparent" />
             </div>
             <p className="absolute bottom-3 left-3 rounded-full border border-[#20372c35] bg-[#f8f5ee] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[#20372c]">
-              Future-Ready Enterprise Mindset
+              {text('Future-Ready Enterprise Mindset')}
             </p>
           </div>
         </div>

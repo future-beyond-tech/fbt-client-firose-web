@@ -1,376 +1,132 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useTranslations } from 'next-intl';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
-import { divisionCatalog } from '@/app/lib/divisions';
-import { MOTION_EASE, buttonPress } from '@/lib/motion';
+import { divisionCatalog, getDivisionPageHref } from '@/app/lib/divisions';
 import FiroseMark from '@/app/components/FiroseMark';
 import LanguageSwitcher from '@/app/components/LanguageSwitcher';
 
-type NavItem = {
-  href: string;
-  labelKey: string;
-  cta?: boolean;
-};
+const NAV_ITEMS = [
+  ['/', 'home'],
+  ['/about', 'about'],
+  ['/leadership', 'leadership'],
+  ['/manufacturing-quality', 'manufacturingQuality'],
+  ['/business-with-us', 'businessWithUs'],
+  ['/brochure', 'brochure'],
+  ['/contact', 'contact'],
+] as const;
 
-const NAV_ITEMS: NavItem[] = [
-  { href: '/', labelKey: 'home' },
-  { href: '/about', labelKey: 'about' },
-  { href: '/leadership', labelKey: 'leadership' },
-  { href: '/manufacturing-quality', labelKey: 'manufacturingQuality' },
-  { href: '/business-with-us', labelKey: 'businessWithUs' },
-  { href: '/brochure', labelKey: 'brochure' },
-  { href: '/contact', labelKey: 'contact', cta: true },
-];
-const DIVISION_ROUTE_OVERRIDES: Partial<Record<string, string>> = {
-  'ar-perfumes': '/brands/ar-perfumes',
-  femison: '/brands/femison',
-  'neat-fresh': '/brands/neat-fresh',
-};
+const navLink = 'inline-flex min-h-11 items-center gap-1 rounded-full border border-transparent px-3 text-sm font-semibold text-[#20372c] hover:bg-[#e4e9de] aria-[current=page]:bg-[#20372c] aria-[current=page]:text-[#f8f5ee]';
+const listLink = 'flex min-h-11 items-center rounded-lg px-3 py-2 leading-snug text-[#20372c] hover:bg-[#e4e9de] aria-[current=page]:bg-[#20372c] aria-[current=page]:text-[#f8f5ee]';
 
-function isActive(pathname: string, href: string): boolean {
-  if (href === '/') {
-    return pathname === '/';
+function Header({ pathname }: { pathname: string }) {
+  const t = useTranslations('nav');
+  const common = useTranslations('common');
+  const [open, setOpen] = useState<'mobile' | 'divisions' | null>(null);
+  const header = useRef<HTMLElement>(null);
+  const mobileButton = useRef<HTMLButtonElement>(null);
+  const divisionsButton = useRef<HTMLButtonElement>(null);
+  const active = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href + '/'));
+
+  useEffect(() => {
+    if (!open) return;
+    function closeOnOutside(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) setOpen(null);
+    }
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return;
+      setOpen(null);
+      (open === 'mobile' ? mobileButton : divisionsButton).current?.focus();
+    }
+    document.addEventListener('pointerdown', closeOnOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [open]);
+
+  function items(from: number, to?: number, mobile = false) {
+    return NAV_ITEMS.slice(from, to).map(([href, key]) => (
+      <Link key={href} href={href} onClick={() => setOpen(null)}
+        aria-current={pathname === href ? 'page' : undefined}
+        className={`${mobile ? listLink : navLink} ${active(href) && pathname !== href ? 'bg-[#e4e9de]' : ''} ${key === 'contact' ? 'border-[#20372c]/45' : ''}`}>
+        {t(key)}
+      </Link>
+    ));
   }
 
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
+  function divisions() {
+    return (
+      <>
+        <Link href="/brands" aria-current={pathname === '/brands' ? 'page' : undefined} className={listLink} onClick={() => setOpen(null)}>
+          {t('ourDivisions')}
+        </Link>
+        {divisionCatalog.map((division) => {
+          const href = getDivisionPageHref(division);
+          return <Link key={division.id} href={href} aria-current={pathname === href ? 'page' : undefined}
+            className={listLink} onClick={() => setOpen(null)}>{division.name}</Link>;
+        })}
+      </>
+    );
+  }
 
-function isDivisionsActive(pathname: string): boolean {
-  return pathname === '/brands' || pathname.startsWith('/brands/');
-}
-
-function navClassName(item: NavItem, active: boolean): string {
-  const base =
-    'inline-flex min-h-11 items-center justify-center rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition xl:px-3.5';
-  const activeStyle = active
-    ? 'border-[#20372c] bg-[#20372c] text-[#f8f5ee]'
-    : 'border-transparent text-[#53665c] hover:border-[#20372c55] hover:bg-[#e4e9de] hover:text-[#20372c]';
-  const ctaStyle = item.cta
-    ? 'border-[#20372c] text-[#20372c]'
-    : '';
-
-  return [base, activeStyle, ctaStyle].filter(Boolean).join(' ');
-}
-
-function divisionTriggerClass(active: boolean, open: boolean): string {
-  const base =
-    'inline-flex min-h-11 items-center justify-center gap-1 rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition xl:px-3.5';
-  const activeStyle = active || open
-    ? 'border-[#20372c] bg-[#20372c] text-[#f8f5ee]'
-    : 'border-transparent text-[#53665c] hover:border-[#20372c55] hover:bg-[#e4e9de] hover:text-[#20372c]';
-
-  return `${base} ${activeStyle}`;
-}
-
-function divisionLinkClass(active: boolean): string {
-  const base =
-    'inline-flex min-h-11 items-center justify-between rounded-lg border px-3 py-2 text-xs font-semibold uppercase tracking-[0.08em] transition';
-  const activeStyle = active
-    ? 'border-[#20372c] bg-[#20372c] text-[#f8f5ee]'
-    : 'border-transparent text-[#53665c] hover:border-[#20372c33] hover:bg-[#e4e9de] hover:text-[#20372c]';
-
-  return `${base} ${activeStyle}`;
-}
-
-function resolveDivisionHref(id: string, href: string): string {
-  return DIVISION_ROUTE_OVERRIDES[id] ?? href;
-}
-
-function shouldUseExternalDivisionLink(id: string, external?: boolean): boolean {
-  return DIVISION_ROUTE_OVERRIDES[id] ? false : Boolean(external);
-}
-
-function ExternalLinkIcon({ className }: Readonly<{ className?: string }>) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M8 4h8v8" />
-      <path d="M7 13l9-9" />
-      <path d="M16 11v5H4V4h5" />
-    </svg>
-  );
-}
+    <header ref={header} className="sticky top-0 z-[60] border-b border-[#20372c24] bg-[#f8f5eef5] backdrop-blur-xl">
+      <div className="mx-auto flex min-h-[74px] w-[min(1240px,calc(100%_-_1.25rem))] items-center justify-between gap-2.5 py-2 md:w-[min(1240px,calc(100%_-_2rem))]">
+        <Link href="/" onClick={() => setOpen(null)} className="inline-flex shrink-0 items-center gap-2.5 rounded-xl text-[#20372c]">
+          <FiroseMark inHeader />
+          <span className="grid gap-1 font-semibold uppercase leading-none">
+            <span className="text-base tracking-[0.16em]">Firose</span>{' '}
+            <span className="text-[10px] tracking-[0.15em]">Enterprises</span>
+          </span>
+        </Link>
 
-function NavLabel({ label, active }: Readonly<{ label: string; active: boolean }>) {
-  return (
-    <span className="relative inline-flex items-center">
-      {label}
-      {active ? (
-        <motion.span
-          layoutId="header-active-underline"
-          className="absolute -bottom-[0.34rem] left-0 h-[2px] w-full rounded-full bg-[#a35d43]"
-          transition={{ type: 'spring', stiffness: 380, damping: 30, mass: 0.55 }}
-        />
-      ) : null}
-    </span>
+        <div className="flex items-center gap-1 xl:hidden">
+          <LanguageSwitcher />
+          <button ref={mobileButton} type="button" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-[#20372c66] px-2.5 text-sm font-semibold text-[#20372c]"
+            aria-expanded={open === 'mobile'} aria-controls="corporate-mobile-nav" aria-label={open === 'mobile' ? t('closeMenu') : t('openMenu')}
+            onClick={() => setOpen(open === 'mobile' ? null : 'mobile')}>
+            {open === 'mobile' ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+            <span className="hidden sm:inline">{open === 'mobile' ? common('close') : common('menu')}</span>
+          </button>
+        </div>
+
+        <nav className="hidden flex-wrap items-center justify-end gap-0.5 xl:flex" aria-label={t('primaryNavigation')}>
+          {items(0, 2)}
+          <div className="relative">
+            <button ref={divisionsButton} type="button" className={`${navLink} ${active('/brands') || open === 'divisions' ? 'bg-[#e4e9de]' : ''}`}
+              aria-controls="corporate-divisions-menu" aria-expanded={open === 'divisions'}
+              onClick={() => setOpen(open === 'divisions' ? null : 'divisions')}>
+              {t('ourDivisions')} <ChevronDown size={15} aria-hidden="true" />
+            </button>
+            <div id="corporate-divisions-menu" hidden={open !== 'divisions'} className="absolute left-0 top-full mt-2 w-72 rounded-2xl border border-[#20372c2e] bg-[#fffdf8] p-2 shadow-xl">
+              {divisions()}
+            </div>
+          </div>
+          {items(2)}
+          <LanguageSwitcher />
+        </nav>
+      </div>
+
+      <nav id="corporate-mobile-nav" hidden={open !== 'mobile'} className="max-h-[calc(100dvh-74px)] overflow-y-auto overscroll-contain border-t border-[#20372c22] bg-[#fffdf8] shadow-lg xl:hidden" aria-label={t('mobilePrimaryNavigation')}>
+        <div className="mx-auto grid max-w-xl gap-1 px-3 py-3">
+          {items(0, 2, true)}
+          <details className="rounded-xl border border-[#20372c24] bg-[#e4e9de55]" open={active('/brands') || undefined}>
+            <summary className="min-h-11 cursor-pointer rounded-xl px-3 py-2.5 font-semibold">{t('ourDivisions')}</summary>
+            <div className="grid gap-0.5 px-2 pb-2">{divisions()}</div>
+          </details>
+          {items(2, undefined, true)}
+        </div>
+      </nav>
+    </header>
   );
 }
 
 export default function CorporateHeader() {
   const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
-  const t = useTranslations('nav');
-  const tCommon = useTranslations('common');
-  const tDivisionCard = useTranslations('divisionCard');
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [divisionsOpen, setDivisionsOpen] = useState(false);
-  const divisionsMenuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setMenuOpen(false);
-    setDivisionsOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    function handleOutsideClick(event: MouseEvent) {
-      if (!divisionsMenuRef.current) {
-        return;
-      }
-
-      if (divisionsMenuRef.current.contains(event.target as Node)) {
-        return;
-      }
-
-      setDivisionsOpen(false);
-    }
-
-    document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
-  }, []);
-
-  useEffect(() => {
-    function handleEscape(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setDivisionsOpen(false);
-        setMenuOpen(false);
-      }
-    }
-
-    document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
-  }, []);
-
-  const divisionsActive = isDivisionsActive(pathname);
-
-  return (
-    <header className="sticky top-0 z-50 border-b border-[#20372c24] bg-[#f8f5eef2] backdrop-blur-xl">
-      <div className="mx-auto flex min-h-[74px] w-[min(1240px,calc(100%_-_1.25rem))] items-center justify-between gap-3 py-2 md:w-[min(1240px,calc(100%_-_2rem))]">
-        <Link
-          href="/"
-          aria-label="Firose Enterprises"
-          className="inline-flex shrink-0 items-center gap-2.5 rounded-xl text-[#20372c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
-          <FiroseMark inHeader />
-          <span className="grid gap-1 font-semibold uppercase leading-none">
-            <span className="text-base tracking-[0.16em]">Firose</span>
-            <span className="text-[10px] tracking-[0.15em]">Enterprises</span>
-          </span>
-        </Link>
-
-        <motion.button
-          type="button"
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#20372c66] bg-transparent px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#20372c] xl:hidden"
-          aria-expanded={menuOpen}
-          aria-controls="corporate-mobile-nav"
-          aria-label={menuOpen ? t('closeMenu') : t('openMenu')}
-          onClick={() => setMenuOpen((current) => !current)}
-          whileTap={reduceMotion ? undefined : buttonPress}
-        >
-          {menuOpen ? tCommon('close') : tCommon('menu')}
-        </motion.button>
-
-        <nav className="hidden items-center gap-1 xl:flex" aria-label={t('primaryNavigation')}>
-          {NAV_ITEMS.slice(0, 2).map((item) => {
-            const active = isActive(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={navClassName(item, active)}
-                aria-current={active ? 'page' : undefined}
-              >
-                <NavLabel label={t(item.labelKey)} active={active} />
-              </Link>
-            );
-          })}
-
-          <div ref={divisionsMenuRef} className="relative">
-            <motion.button
-              type="button"
-              className={divisionTriggerClass(divisionsActive, divisionsOpen)}
-              aria-expanded={divisionsOpen}
-              aria-haspopup="menu"
-              aria-controls="corporate-divisions-menu"
-              onClick={() => setDivisionsOpen((current) => !current)}
-              onKeyDown={(event) => {
-                if (event.key === 'ArrowDown') {
-                  event.preventDefault();
-                  setDivisionsOpen(true);
-                }
-              }}
-              whileTap={reduceMotion ? undefined : buttonPress}
-            >
-              <NavLabel label={t('ourDivisions')} active={divisionsActive || divisionsOpen} />
-              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="h-4 w-4">
-                <path d="M5.2 7.7a.75.75 0 011.06 0L10 11.44l3.74-3.74a.75.75 0 111.06 1.06l-4.27 4.27a.75.75 0 01-1.06 0L5.2 8.76a.75.75 0 010-1.06z" />
-              </svg>
-            </motion.button>
-
-            <AnimatePresence>
-              {divisionsOpen ? (
-                <motion.div
-                  id="corporate-divisions-menu"
-                  className="absolute left-0 top-full z-[70] mt-2 w-[min(340px,calc(100vw-2rem))] rounded-xl border border-[#20372c2e] bg-[#fffdf8f5] p-2 shadow-[0_24px_44px_rgba(32,55,44,0.14)] backdrop-blur"
-                  role="menu"
-                  aria-label={t('ourDivisionsMenu')}
-                  initial={{ opacity: 0, y: -8, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                  transition={{ duration: 0.22, ease: MOTION_EASE }}
-                >
-                  <div className="grid gap-1">
-                    {divisionCatalog.map((division) => {
-                      const divisionHref = resolveDivisionHref(division.id, division.href);
-                      const useExternalLink = shouldUseExternalDivisionLink(division.id, division.external);
-                      const active = !useExternalLink && isActive(pathname, divisionHref);
-
-                      if (useExternalLink) {
-                        return (
-                          <a
-                            key={division.id}
-                            href={divisionHref}
-                            target="_self"
-                            rel="noopener noreferrer"
-                            role="menuitem"
-                            className={divisionLinkClass(false)}
-                            aria-label={tDivisionCard('visitExternal', { name: division.name })}
-                          >
-                            <span>{division.name}</span>
-                            <ExternalLinkIcon className="h-4 w-4 text-[#53665c]" />
-                          </a>
-                        );
-                      }
-
-                      return (
-                        <Link
-                          key={division.id}
-                          href={divisionHref}
-                          role="menuitem"
-                          className={divisionLinkClass(active)}
-                          aria-current={active ? 'page' : undefined}
-                        >
-                          <span>{division.name}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
-          </div>
-
-          {NAV_ITEMS.slice(2).map((item) => {
-            const active = isActive(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={navClassName(item, active)}
-                aria-current={active ? 'page' : undefined}
-              >
-                <NavLabel label={t(item.labelKey)} active={active} />
-              </Link>
-            );
-          })}
-
-          <LanguageSwitcher />
-        </nav>
-      </div>
-
-      <AnimatePresence>
-        {menuOpen ? (
-          <motion.nav
-            id="corporate-mobile-nav"
-            className="border-t border-[#20372c22] bg-[#fffdf8f8] xl:hidden"
-            aria-label={t('mobilePrimaryNavigation')}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.24, ease: MOTION_EASE }}
-          >
-            <div className="mx-auto grid w-[min(1240px,calc(100%_-_1.25rem))] gap-2 py-3">
-              {NAV_ITEMS.map((item) => {
-                const active = isActive(pathname, item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`${navClassName(item, active)} w-full justify-start`}
-                    aria-current={active ? 'page' : undefined}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {t(item.labelKey)}
-                  </Link>
-                );
-              })}
-
-              <div className="flex items-center justify-between rounded-xl border border-[#20372c2f] bg-[#e4e9de99] px-3 py-2.5">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#20372c]">{t('selectLanguage')}</span>
-                <LanguageSwitcher />
-              </div>
-
-              <div className="rounded-xl border border-[#20372c2f] bg-[#e4e9de99] p-2">
-                <p className="px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#20372c]">{t('ourDivisions')}</p>
-                <div className="grid gap-1">
-                  {divisionCatalog.map((division) => {
-                    const divisionHref = resolveDivisionHref(division.id, division.href);
-                    const useExternalLink = shouldUseExternalDivisionLink(division.id, division.external);
-                    const active = !useExternalLink && isActive(pathname, divisionHref);
-
-                    if (useExternalLink) {
-                      return (
-                        <a
-                          key={division.id}
-                          href={divisionHref}
-                          target="_self"
-                          rel="noopener noreferrer"
-                          className={`${divisionLinkClass(false)} w-full`}
-                          aria-label={tDivisionCard('visitExternal', { name: division.name })}
-                          onClick={() => setMenuOpen(false)}
-                        >
-                          <span>{division.name}</span>
-                          <ExternalLinkIcon className="h-4 w-4 text-[#b8ad95]" />
-                        </a>
-                      );
-                    }
-
-                    return (
-                      <Link
-                        key={division.id}
-                        href={divisionHref}
-                        className={`${divisionLinkClass(active)} w-full`}
-                        aria-current={active ? 'page' : undefined}
-                        onClick={() => setMenuOpen(false)}
-                      >
-                        <span>{division.name}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </motion.nav>
-        ) : null}
-      </AnimatePresence>
-    </header>
-  );
+  const locale = useLocale();
+  return <Header key={locale + pathname} pathname={pathname} />;
 }

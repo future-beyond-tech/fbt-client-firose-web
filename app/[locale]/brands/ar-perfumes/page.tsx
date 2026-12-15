@@ -60,7 +60,7 @@ export default async function AurevaPage({ params }: PageProps) {
 
         <div className={styles.brandSpotlightContent}>
           <p className={styles.brandSpotlightBadge}>{arVisual.focus}</p>
-          <p className={arStyles.aurevaWordmark}>{aurevaBrand.displayName}</p>
+          <h1 className={arStyles.aurevaWordmark}>{aurevaBrand.displayName}</h1>
           <p className={arStyles.aurevaTagline}>{aurevaBrand.tagline}</p>
           <p className={styles.brandSpotlightText}>{copy.description}</p>
           <div className={styles.brandSpotlightChips}>
@@ -73,12 +73,12 @@ export default async function AurevaPage({ params }: PageProps) {
       <MotionWrapper delay={0.16}>
         <div className={styles.sectionGrid}>
         <article className={styles.sectionCard}>
-          <h3 className={styles.cardTitle}>{copy.storyTitle}</h3>
+          <h2 className={styles.cardTitle}>{copy.storyTitle}</h2>
           <p className={styles.cardText}>{copy.story}</p>
         </article>
 
         <article className={styles.sectionCard}>
-          <h3 className={styles.cardTitle}>{copy.highlightsTitle}</h3>
+          <h2 className={styles.cardTitle}>{copy.highlightsTitle}</h2>
           <ul className={styles.bulletList}>
             {copy.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
           </ul>

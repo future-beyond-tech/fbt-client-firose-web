@@ -6,63 +6,45 @@
   gap: 1.15rem;
 }
 
-.brandsHeader {
-  border: 1px solid rgba(224, 200, 147, 0.26);
-  border-radius: 26px;
-  background:
-    radial-gradient(88% 120% at 100% 0%, rgba(201, 169, 108, 0.15) 0%, rgba(201, 169, 108, 0) 62%),
-    linear-gradient(165deg, rgba(17, 14, 11, 0.92) 0%, rgba(10, 8, 7, 0.96) 78%);
-  padding: clamp(1rem, 2.5vw, 1.5rem);
-  display: grid;
-  gap: 0.55rem;
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.36);
-}
-
-.brandsEyebrow {
-  width: fit-content;
-  border: 1px solid rgba(224, 200, 147, 0.5);
-  border-radius: 999px;
-  padding: 0.2rem 0.7rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #dec393;
-  background: rgba(64, 52, 31, 0.32);
-}
-
-.brandsTitle {
-  color: #f8f1e3;
-  margin: 0;
-}
-
-.brandsLead {
-  max-width: 72ch;
-  color: #b7ac97;
-}
-
+/* Compact local navigation leaves each division's own masthead in view. */
 .brandsNav {
   display: flex;
-  gap: 0.5rem;
+  align-items: center;
   flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.55rem;
+  border: 1px solid var(--fe-line);
+  border-radius: var(--radius-soft);
+  background: var(--fe-surface);
 }
 
 .brandsNav a {
-  border: 1px solid rgba(224, 200, 147, 0.36);
-  border-radius: 999px;
-  padding: 0.36rem 0.82rem;
-  color: #e8dac0;
-  font-size: 0.74rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: rgba(41, 33, 21, 0.38);
-  transition: all var(--duration-fast) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  background: var(--fe-sage);
+  border-radius: var(--radius-pill);
+  padding: 0.35rem 0.85rem;
+  color: var(--fe-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .brandsNav a:hover {
-  color: #f8f1e3;
-  border-color: rgba(224, 200, 147, 0.8);
-  background: rgba(64, 52, 31, 0.58);
-  transform: translateY(-1px);
+  background: var(--fe-ink);
+  color: var(--fe-ivory);
+}
+
+@media (max-width: 639px) {
+  .brandsNav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .brandsNav a {
+    flex: 0 0 auto;
+  }
 }
 
 .brandsBody {

@@ -27,7 +27,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
 
       // Filter by search (case-insensitive)
       if (search.trim()) {
-        const searchLower = search.toLowerCase();
+        const searchLower = search.trim().toLocaleLowerCase();
         const matchesName = product.name.toLowerCase().includes(searchLower);
         const matchesVariant = product.variant?.toLowerCase().includes(searchLower) ?? false;
         const matchesSize = product.size?.toLowerCase().includes(searchLower) ?? false;
@@ -47,7 +47,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
       <div className={styles.gridControls}>
         {/* Search Input */}
         <input
-          type="text"
+          type="search"
           className={styles.searchInput}
           placeholder="Search products..."
           value={search}
@@ -101,16 +101,16 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
         </div>
       </div>
 
-      {/* Product Count */}
-      <div className={styles.productCount}>
-        Showing {filtered.length} of {products.length} products
-      </div>
-
-      {filtered.length === 0 ? (
-        <p className={styles.productCount} role="status">
-          No products match the current search and category filters.
-        </p>
-      ) : null}
+      <p className={styles.productCount} role="status">
+        {filtered.length === 0
+          ? 'No products match the current filters.'
+          : `Showing ${filtered.length} of ${products.length} products`}
+      </p>
+      {filtered.length === 0 && (
+        <button type="button" className={styles.chip} onClick={() => { setSearch(''); setActiveCategory('all'); }}>
+          Clear filters
+        </button>
+      )}
 
       {/* Cards View */}
       {view === 'cards' && (
@@ -122,8 +122,8 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
       )}
 
       {/* List View */}
-      {view === 'list' && (
-        <div style={{ overflowX: 'auto' }}>
+      {view === 'list' && filtered.length > 0 && (
+        <div className={styles.tableScroll} tabIndex={0} role="region" aria-label={`${brand.name} product table`}>
           <table className={styles.productTable}>
             <thead>
               <tr>
@@ -180,7 +180,7 @@ export default function ProductGrid({ products, brand }: ProductGridProps) {
                           alignItems: 'center',
                           justifyContent: 'center',
                         }}
-                        aria-label={`Submit an enquiry for ${product.name}`}
+                        aria-label={`Enquire about ${product.name}`}
                       >
                         Enquire
                       </Link>

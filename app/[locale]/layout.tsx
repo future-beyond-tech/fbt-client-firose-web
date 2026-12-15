@@ -14,7 +14,6 @@ import SkipLink from '@/app/components/SkipLink';
 import TrustBar from '@/app/components/TrustBar';
 import { ToastProvider } from '@/app/components/Toast';
 import MotionProvider from '@/app/components/motion/MotionProvider';
-import RouteTransition from '@/app/components/motion/RouteTransition';
 import { absoluteCompanyUrl, companyConfig } from '@/app/lib/company';
 import { FBT_WEBSITE_URL, divisionCatalog, type DivisionDefinition } from '@/app/lib/divisions';
 import '@/app/globals.css';
@@ -238,7 +237,7 @@ export default async function LocaleLayout({ children, params }: Props) {
                   dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
                 />
 
-                <RouteTransition>{children}</RouteTransition>
+                {children}
 
                 <footer className="fe-site-footer relative mt-auto border-t">
                   <div className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-[#c8a86b44] to-transparent" />

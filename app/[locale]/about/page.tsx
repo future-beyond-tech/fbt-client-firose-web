@@ -36,7 +36,6 @@ export default async function AboutPage() {
   const tAbout = await getTranslations('about');
   const tCommon = await getTranslations('common');
   const tNav = await getTranslations('nav');
-  const tDivisionCard = await getTranslations('divisionCard');
   const tDivisions = await getTranslations('divisions');
   const tLeadership = await getTranslations('leadershipPage');
 
@@ -278,7 +277,7 @@ export default async function AboutPage() {
                   key={division.id}
                   className="group overflow-hidden rounded-2xl border border-[#20372c28] bg-[#f8f5ee] transition duration-500 hover:-translate-y-0.5 hover:border-[#20372c70]"
                 >
-                  <Link href={divisionPageHref} aria-label={tDivisionCard('openDivision', { name: divisionName })}>
+                  <Link href={divisionPageHref} aria-label={`${divisionCategory}: ${divisionName}`}>
                     <div className="relative h-36 overflow-hidden">
                       <Image
                         src={division.image}
@@ -303,7 +302,7 @@ export default async function AboutPage() {
                       target="_self"
                       rel="noopener noreferrer"
                       className="fe-link-chip w-fit"
-                      aria-label={tDivisionCard('visitExternal', { name: divisionName })}
+                      aria-label={`${tCommon('visitWebsite')}: ${divisionName}`}
                     >
                       {tCommon('visitWebsite')}
                     </a>

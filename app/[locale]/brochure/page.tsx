@@ -59,6 +59,9 @@ export default function BrochurePage() {
 
       {/* ── Download ─────────────────────────────────────────────────────── */}
       <BrochureDownload />
+      <div className={styles.container + " pb-6 text-center"}>
+        <a href="#hero" className="fe-link-chip">Back to catalogue top</a>
+      </div>
     </main>
   );
 }
