@@ -60,30 +60,29 @@ export default function CorporateStory() {
     <>
       <MotionWrapper delay={0.04}>
         <section className="fe-panel-strong relative isolate overflow-hidden p-0">
-        <div className="absolute inset-0">
+        <div aria-hidden="true" className="absolute inset-0 bg-[#f8f5ee]">
           <Image
             src={corporateVisuals.storyHeroImage}
-            alt="Firose enterprise legacy and growth"
+            alt=""
             fill
             priority
             className="object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#050403f3] via-[#090806d6] to-[#090806b0]" />
-          <div className="absolute inset-0 bg-[radial-gradient(64%_52%_at_66%_18%,rgba(201,169,108,0.24)_0%,rgba(201,169,108,0)_72%)]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#f8f5ee] via-[#f8f5eef7] to-[#eff2e9ef]" />
         </div>
 
         <div className="relative grid gap-8 p-5 sm:p-7 lg:grid-cols-[1.14fr_0.86fr] lg:gap-10 lg:p-10">
           <header className="grid content-start gap-4">
-            <p className="inline-flex w-fit items-center rounded-full border border-[#e0c8935a] bg-[#3c301f4d] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-[#d7bb85]">
+            <p className="inline-flex w-fit items-center rounded-full border border-[#20372c35] bg-[#f8f5ee] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-[#80503e]">
               Established 2018 · Roots Since 1980
             </p>
 
-            <h1 className="max-w-[18ch] text-balance text-4xl font-normal leading-[1.05] text-[#f8f1e3] sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-[18ch] text-balance text-4xl font-normal leading-[1.05] text-[#20372c] sm:text-5xl lg:text-6xl">
               Our Story
             </h1>
 
-            <p className="max-w-[66ch] text-sm leading-relaxed text-[#b9ad96] sm:text-base">
+            <p className="max-w-[66ch] text-sm leading-relaxed text-[#43584b] sm:text-base">
               FIROSE Enterprises was established in 2018, building on business and product heritage that dates back to
               1980. Today, its four divisions span consumer products and enterprise technology.
             </p>
@@ -109,17 +108,17 @@ export default function CorporateStory() {
           </header>
 
           <div className="grid gap-2 self-end">
-            <article className="rounded-2xl border border-[#e0c89333] bg-[#110f0cce] px-4 py-3 backdrop-blur-sm">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#c9ad76]">Enterprise Position</p>
-              <p className="mt-1 text-base font-medium text-[#f3e8d1]">Multi-Division Group</p>
+            <article className="rounded-2xl border border-[#20372c28] bg-[#f8f5ee] px-4 py-3">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">Enterprise Position</p>
+              <p className="mt-1 text-base font-medium text-[#20372c]">Multi-Division Group</p>
             </article>
-            <article className="rounded-2xl border border-[#e0c89333] bg-[#110f0cce] px-4 py-3 backdrop-blur-sm">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#c9ad76]">Operating Strength</p>
-              <p className="mt-1 text-base font-medium text-[#f3e8d1]">Consumer Products + Technology</p>
+            <article className="rounded-2xl border border-[#20372c28] bg-[#f8f5ee] px-4 py-3">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">Operating Strength</p>
+              <p className="mt-1 text-base font-medium text-[#20372c]">Consumer Products + Technology</p>
             </article>
-            <article className="rounded-2xl border border-[#e0c89333] bg-[#110f0cce] px-4 py-3 backdrop-blur-sm">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#c9ad76]">Growth Lens</p>
-              <p className="mt-1 text-base font-medium text-[#f3e8d1]">Quality-Led Expansion</p>
+            <article className="rounded-2xl border border-[#20372c28] bg-[#f8f5ee] px-4 py-3">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">Growth Lens</p>
+              <p className="mt-1 text-base font-medium text-[#20372c]">Quality-Led Expansion</p>
             </article>
           </div>
         </div>
@@ -129,20 +128,20 @@ export default function CorporateStory() {
       <MotionWrapper delay={0.1}>
         <section className="fe-panel p-5 sm:p-7">
         <header className="grid gap-2">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#b59f75]">Timeline</p>
-          <h2 className="text-3xl font-normal text-[#f8f1e3] sm:text-4xl">The FIROSE Evolution</h2>
-          <p className="max-w-[72ch] text-[#b7ac97]">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#80503e]">Timeline</p>
+          <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">The FIROSE Evolution</h2>
+          <p className="max-w-[72ch] text-[#43584b]">
             Every chapter strengthened our ability to serve markets with confidence, consistency, and category precision.
           </p>
         </header>
 
-        <ol className="mt-5 grid gap-3 lg:grid-cols-4">
+        <ol className="mt-5 grid gap-3 lg:grid-cols-3">
           {storyMilestones.map((milestone) => (
             <li key={milestone.year}>
-              <article className="group h-full rounded-2xl border border-[#e0c89331] bg-[#15120eb5] p-4 transition duration-500 hover:-translate-y-0.5 hover:border-[#e0c8937a] hover:bg-[#1d1813d6]">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-[#c9ad76]">{milestone.year}</p>
-                <h3 className="mt-2 text-2xl font-normal text-[#f2e7cf]">{milestone.title}</h3>
-                <p className="mt-2 text-sm text-[#b7ac97]">{milestone.text}</p>
+              <article className="group h-full rounded-2xl border border-[#20372c28] bg-[#f8f5ee] p-4 transition duration-500 hover:-translate-y-0.5 hover:border-[#20372c70] hover:bg-[#e4e9de]">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-[#80503e]">{milestone.year}</p>
+                <h3 className="mt-2 text-2xl font-normal text-[#20372c]">{milestone.title}</h3>
+                <p className="mt-2 text-sm text-[#43584b]">{milestone.text}</p>
               </article>
             </li>
           ))}
@@ -153,7 +152,7 @@ export default function CorporateStory() {
       <MotionWrapper delay={0.16}>
         <section className="fe-panel p-5 sm:p-7 lg:p-8">
         <div className="grid gap-5 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
-          <div className="fe-interactive-media fe-shine relative overflow-hidden rounded-3xl border border-[#e0c8933d]">
+          <div className="fe-interactive-media fe-shine relative overflow-hidden rounded-3xl border border-[#20372c28]">
             <div className="relative h-[300px] sm:h-[360px]">
               <Image
                 src={corporateVisuals.storyOperationsImage}
@@ -164,27 +163,27 @@ export default function CorporateStory() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090807ea] via-[#090807a8] to-transparent" />
             </div>
-            <p className="absolute bottom-3 left-3 rounded-full border border-[#e0c89355] bg-[#3a2d1e7f] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[#ecd2a0]">
+            <p className="absolute bottom-3 left-3 rounded-full border border-[#20372c35] bg-[#f8f5ee] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[#20372c]">
               Built on Process Discipline
             </p>
           </div>
 
-          <article className="rounded-3xl border border-[#e0c89331] bg-[#14110eb5] p-5 sm:p-6">
-            <h2 className="text-3xl font-normal text-[#f8f1e3] sm:text-4xl">From Product to Platform</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#b7ac97] sm:text-base">
+          <article className="rounded-3xl border border-[#20372c28] bg-[#f8f5ee] p-5 sm:p-6">
+            <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">From Product to Platform</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#43584b] sm:text-base">
               FIROSE is not just a brand owner. We are a systems-driven enterprise that designs category-focused product
               experiences while building durable operating capability behind every division.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#b7ac97] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#43584b] sm:text-base">
               This is how the group presents heritage consumer products and enterprise technology under one corporate
               identity while keeping each division distinct.
             </p>
 
             <div className="mt-5 grid gap-2 sm:grid-cols-3">
               {storyPrinciples.map((item) => (
-                <article key={item.title} className="rounded-2xl border border-[#e0c8932f] bg-[#1a1510ca] p-3">
-                  <h3 className="text-xl font-normal text-[#f2e7cf]">{item.title}</h3>
-                  <p className="mt-1 text-sm text-[#b7ac97]">{item.text}</p>
+                <article key={item.title} className="rounded-2xl border border-[#20372c28] bg-[#eff2e9] p-3">
+                  <h3 className="text-xl font-normal text-[#20372c]">{item.title}</h3>
+                  <p className="mt-1 text-sm text-[#43584b]">{item.text}</p>
                 </article>
               ))}
             </div>
@@ -196,13 +195,13 @@ export default function CorporateStory() {
       <MotionWrapper delay={0.24}>
         <section className="fe-panel p-5 sm:p-7 lg:p-8">
         <div className="grid gap-5 lg:grid-cols-[0.96fr_1.04fr] lg:items-center">
-          <article className="rounded-3xl border border-[#e0c89331] bg-[#14110eb5] p-5 sm:p-6">
-            <h2 className="text-3xl font-normal text-[#f8f1e3] sm:text-4xl">Looking Ahead</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#b7ac97] sm:text-base">
+          <article className="rounded-3xl border border-[#20372c28] bg-[#f8f5ee] p-5 sm:p-6">
+            <h2 className="text-3xl font-normal text-[#20372c] sm:text-4xl">Looking Ahead</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#43584b] sm:text-base">
               FIROSE is continuing to develop its consumer-product categories and technology capability through its four
               operating divisions.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#b7ac97] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#43584b] sm:text-base">
               We continue to scale responsibly while preserving the core values that shaped our journey from day one.
             </p>
 
@@ -221,7 +220,7 @@ export default function CorporateStory() {
             </div>
           </article>
 
-          <div className="fe-interactive-media fe-shine relative overflow-hidden rounded-3xl border border-[#e0c8933d]">
+          <div className="fe-interactive-media fe-shine relative overflow-hidden rounded-3xl border border-[#20372c28]">
             <div className="relative h-[300px] sm:h-[360px]">
               <Image
                 src={corporateVisuals.storyQualityImage}
@@ -232,7 +231,7 @@ export default function CorporateStory() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090807ea] via-[#090807a8] to-transparent" />
             </div>
-            <p className="absolute bottom-3 left-3 rounded-full border border-[#e0c89355] bg-[#3a2d1e7f] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[#ecd2a0]">
+            <p className="absolute bottom-3 left-3 rounded-full border border-[#20372c35] bg-[#f8f5ee] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[#20372c]">
               Future-Ready Enterprise Mindset
             </p>
           </div>
